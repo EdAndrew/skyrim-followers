@@ -1,0 +1,140 @@
+{
+  "plugin": "PSY_Posy.esp",
+  "author": "skyrim-followers",
+  "masters": [
+    "Skyrim.esm",
+    "Update.esm",
+    "High Poly Head.esm",
+    "Kala's Elven Eyes - Improved.esp",
+    "GoamElvenEars.esp",
+    "[Dint999] BDOr_Hairstyles.esp",
+    "PraedysHorns_RaceMenu.esp"
+  ],
+  "light": true,
+  "localized": true,
+  "skyrimEsm": "E:/steam/steamapps/common/Skyrim Special Edition/Data/Skyrim.esm",
+  "npcTemplate": "npc_template_lydia.json",
+  "appearanceJson": "../../build/appearance/00000803.json",
+  "colorForms": [
+    {
+      "edid": "PSY_PosyHairColor",
+      "id": "0x805",
+      "rgb": [53, 36, 34],
+      "_note": "0x352422, copied from Atelier JSON record.hairColor.rgb; created as a local CLFM so HCLF never depends on a RaceMenu runtime form."
+    }
+  ],
+  "placements": [
+    {
+      "edid": "PSY_PercyREF",
+      "id": "0x806",
+      "cellFormId": "0x000165A7",
+      "cellName": {"en": "Temple of Kynareth", "zh": "凯娜瑞斯神殿"},
+      "worldBlock": "0x00000005",
+      "subBlock": "0x00000007",
+      "locationFormId": "0x00018A56",
+      "locationRefFormId": "0x0001F87D",
+      "npc": "PSY_Posy",
+      "position": [-215.0, -55.0, 64.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "_note": "World placement in WhiterunTempleofKynareth. GRUP chain block5/sub7/cell0x165A7 type0->2->3->6->8, with CELL override, mirrored from FDE Jordis.esp working specimen. XLCN=WhiterunLocation 0x18A56, XLRL=TempleOfKynarethLocation 0x1F87D. NPC ref uses internal master-index form 0x07000803. Pos ~50u from T03MauriceREF initial point, no furniture within 45u."
+    }
+  ],
+
+  "_readme": [
+    "v0.1 follower. One Bosmer female follower, vanilla follower system only.",
+    "Appearance is generated from build/appearance/00000803.json, the archived RaceMenu Atelier export (S4 / B2).",
+    "FaceGen nif/dds live in the MO2 mod PSY_Posy_v01, not in this repo (third-party-derived assets).",
+    "No QUST, no DIAL, no SEQ: vanilla DialogueFollower supplies all recruit dialogue via",
+    "voiceType + two factions + an Ally relationship.",
+    "All FormIDs below were looked up in Skyrim.esm / CK-made specimens, never guessed.",
+    "Trap flavour is inventory-only (L0): no SPEL/MGEF/script/AI package is created."
+  ],
+
+  "combatStyles": [
+    {
+      "edid": "PSY_RangerStyle",
+      "id": "0x800",
+      "_note": "Byte layout copied verbatim from Skyrim.esm CSTY 0003BE1D csHumanMissile (bow-oriented). CSME = equipment score multipliers; bow weight is high, melee low."
+    }
+  ],
+
+  "relationships": [
+    {
+      "edid": "PSY_PosyPlayerRelationship",
+      "id": "0x801",
+      "parent": "PSY_Posy",
+      "child": "Skyrim.esm|0x00000007",
+      "rank": 1,
+      "association": 0,
+      "_note": "DATA layout copied from Skyrim.esm 00103AED HousecarlWhiterunPlayerRelationship. Raw rank 1 = Ally (GetRelationshipRank 3); association 0 = NONE."
+    }
+  ],
+
+  "outfits": [
+    {
+      "edid": "PSY_RangerOutfit",
+      "id": "0x802",
+      "items": [
+        "Skyrim.esm|0x000CF8B1",
+        "Skyrim.esm|0x00013920",
+        "Skyrim.esm|0x00106D0C"
+      ],
+      "_note": "Same INAM set as Skyrim.esm 00106988 HunterOutfit01 (light hunter clothes/boots + cuirass leveled list)."
+    }
+  ],
+
+  "npcs": [
+    {
+      "edid": "PSY_Posy",
+      "id": "0x803",
+      "name": { "en": "Posy", "zh": "珀西" },
+      "shortName": { "en": "Posy", "zh": "珀西" },
+      "voiceType": "Skyrim.esm|0x00013ADC",
+      "race": "Skyrim.esm|0x00013749",
+      "class": "Skyrim.esm|0x00013181",
+      "combatStyle": "PSY_RangerStyle",
+      "defaultOutfit": "PSY_RangerOutfit",
+      "hairColor": "PSY_PosyHairColor",
+      "subrecordOverrides": {
+        "ACBS": {
+          "hex": "b108000000000000e8030600320064002300000032000000",
+          "_note": "Clear ACBS flag 0x80000 (Opposite Gender Anims) inherited from Lydia's NPC template. All other ACBS bytes are preserved: 0x000808B1 -> 0x000008B1. This is the community-standard CK fix for Lydia-style male walk/idle on female NPCs; without this flag the actor uses DefaultFemale behavior instead of male animations."
+        },
+        "DNAM": {
+          "prefixHex": "1f1d161b141a140f0f0f0f140f0f0f0f0f0f",
+          "replace":   "1a0f171a0f14180f0f120f0f0f0f140f1914",
+          "_note": "De-Lydia: swap the 16 AI-reaction bytes for the Skyrim.esm archer specimen dunCGImperialSoldierArcherA04 (0x00105EE2, class CombatRanger, combatStyle csHumanMissile 0x0003BE1D). Keeps the remaining 36 bytes of the 52-byte CK layout verbatim."
+        }
+      },
+      "height": 1.0,
+      "weight": 70.0,
+      "factions": [
+        { "faction": "Skyrim.esm|0x0005C84E", "rank": -1 },
+        { "faction": "Skyrim.esm|0x0005C84D", "rank": 0 }
+      ],
+      "packages": [
+        "Skyrim.esm|0x000317C8",
+        "Skyrim.esm|0x0001B217"
+      ],
+      "_packages_note": "Removed PlayerFollowerPackage (0x5C84B): it has NO CTDA condition and makes the NPC follow the player unconditionally even at CurrentFollowerFaction rank -1. ACHR is a persistent reference and runs AI packages (placeatme temp refs did not expose this). Now uses two generic DefaultSandboxEditorLocation packages (1024 + 512) for idle only; recruitment via CurrentFollowerFaction/PotentialFollowerFaction + vanilla DialogueFollower.",
+      "perks": [
+        "Skyrim.esm|0x000BABED",
+        "Skyrim.esm|0x00058F61",
+        "Skyrim.esm|0x00058F62",
+        "Skyrim.esm|0x00105F19",
+        "Skyrim.esm|0x00058F63"
+      ],
+      "items": [
+        { "item": "Skyrim.esm|0x00013985", "count": 1 },
+        { "item": "Skyrim.esm|0x0001397D", "count": 100 },
+        { "item": "Skyrim.esm|0x0005629E", "count": 3 },
+        { "item": "Skyrim.esm|0x0003AD52", "count": 2 },
+        { "item": "Skyrim.esm|0x0000000A", "count": 5 }
+      ],
+      "drop": [
+        "CRIF", "WNAM", "ATKR", "ECOR"
+      ],
+      "_drop_note": "Appearance fields PNAM/HCLF/FTST/QNAM/NAM9/NAMA/TINI* are now generated from the archived Atelier JSON (build/appearance/00000803.json), byte layout verified against the Lydia specimen and AtelierNPCFaceCore.pas. CRIF/WNAM/ATKR/ECOR are Lydia/Auri-specific. ACBS/AIDT/DNAM/NAM5/NAM6/NAM7/NAM8/OBND/DATA remain byte-for-byte from the Lydia specimen, a known-recruitable vanilla follower configuration. NAM6/NAM7/QNAM are overridden with the Atelier-exported values."
+    }
+  ]
+}

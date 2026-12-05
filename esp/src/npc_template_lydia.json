@@ -1,0 +1,508 @@
+{
+  "source": "Skyrim.esm",
+  "sourceFormID": "0x000A2C8E",
+  "recordFlags": 262144,
+  "compressed": true,
+  "subrecords": [
+    {
+      "tag": "EDID",
+      "hex": "486f7573656361726c576869746572756e00"
+    },
+    {
+      "tag": "OBND",
+      "hex": "eafff2ff000016000e008000"
+    },
+    {
+      "tag": "ACBS",
+      "hex": "b108080000000000e8030600320064002300000032000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "4ec80500ff000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "8d2c0a0000000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "4dc8050000000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "09980100ff000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "7281020000000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "6e33100000000000"
+    },
+    {
+      "tag": "SNAM",
+      "hex": "b10d000000000000"
+    },
+    {
+      "tag": "VTCK",
+      "hex": "dd3a0100"
+    },
+    {
+      "tag": "RNAM",
+      "hex": "46370100"
+    },
+    {
+      "tag": "COCT",
+      "hex": "01000000"
+    },
+    {
+      "tag": "CNTO",
+      "hex": "8939010001000000"
+    },
+    {
+      "tag": "AIDT",
+      "hex": "0104320000020000000000000000000000000000"
+    },
+    {
+      "tag": "PKID",
+      "hex": "70071000"
+    },
+    {
+      "tag": "PKID",
+      "hex": "c60e0e00"
+    },
+    {
+      "tag": "PKID",
+      "hex": "17b20100"
+    },
+    {
+      "tag": "CNAM",
+      "hex": "76310100"
+    },
+    {
+      "tag": "FULL",
+      "hex": "c6dc0000"
+    },
+    {
+      "tag": "SHRT",
+      "hex": "82020100"
+    },
+    {
+      "tag": "DATA",
+      "hex": ""
+    },
+    {
+      "tag": "DNAM",
+      "hex": "1f1d161b141a140f0f0f0f140f0f0f0f0f0f0000000000000000000000000000000000009e003200430000000000000001001e00"
+    },
+    {
+      "tag": "PNAM",
+      "hex": "b2c10e00"
+    },
+    {
+      "tag": "PNAM",
+      "hex": "93110500"
+    },
+    {
+      "tag": "PNAM",
+      "hex": "10020400"
+    },
+    {
+      "tag": "HCLF",
+      "hex": "34040a00"
+    },
+    {
+      "tag": "ZNAM",
+      "hex": "cede0300"
+    },
+    {
+      "tag": "NAM5",
+      "hex": "ff00"
+    },
+    {
+      "tag": "NAM6",
+      "hex": "0000803f"
+    },
+    {
+      "tag": "NAM7",
+      "hex": "0000c842"
+    },
+    {
+      "tag": "NAM8",
+      "hex": "01000000"
+    },
+    {
+      "tag": "DOFT",
+      "hex": "e9f70f00"
+    },
+    {
+      "tag": "CRIF",
+      "hex": "6e331000"
+    },
+    {
+      "tag": "QNAM",
+      "hex": "d0ce4e3fcfcd4d3fcecc4c3f"
+    },
+    {
+      "tag": "NAM9",
+      "hex": "cdcccc3d000000009a9999be0000000000000000cdcccc3d9a99993e9a9919bfcdccccbdcdccccbd0000003fcdcc4c3e9a99193fcdccccbecdcc4c3ecdcc4cbe00000000cdcc4cbeffff7f7f"
+    },
+    {
+      "tag": "NAMA",
+      "hex": "10000000ffffffff0900000010000000"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1800"
+    },
+    {
+      "tag": "TINC",
+      "hex": "cecdcc00"
+    },
+    {
+      "tag": "TINV",
+      "hex": "64000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "5a02"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1a00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "212b5200"
+    },
+    {
+      "tag": "TINV",
+      "hex": "22000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "6702"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1b00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "a9545200"
+    },
+    {
+      "tag": "TINV",
+      "hex": "2d000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "6e02"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1c00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "43040100"
+    },
+    {
+      "tag": "TINV",
+      "hex": "45000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "7902"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1d00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "a9545200"
+    },
+    {
+      "tag": "TINV",
+      "hex": "1a000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "8002"
+    },
+    {
+      "tag": "TINI",
+      "hex": "1f00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "2f201300"
+    },
+    {
+      "tag": "TINV",
+      "hex": "3d000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "9502"
+    },
+    {
+      "tag": "TINI",
+      "hex": "2c00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "51000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "b202"
+    },
+    {
+      "tag": "TINI",
+      "hex": "2d00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "51000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "ca02"
+    },
+    {
+      "tag": "TINI",
+      "hex": "2e00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "dd02"
+    },
+    {
+      "tag": "TINI",
+      "hex": "2f00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "f502"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3000"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "0d03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3100"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "2503"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3200"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "3d03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3300"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "5503"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3400"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "6d03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3500"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "8503"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3700"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "9d03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3800"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "b503"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3900"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "cd03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3a00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "e503"
+    },
+    {
+      "tag": "TINI",
+      "hex": "3b00"
+    },
+    {
+      "tag": "TINC",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "00000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "fd03"
+    },
+    {
+      "tag": "TINI",
+      "hex": "2400"
+    },
+    {
+      "tag": "TINC",
+      "hex": "0f044000"
+    },
+    {
+      "tag": "TINV",
+      "hex": "29000000"
+    },
+    {
+      "tag": "TIAS",
+      "hex": "6004"
+    }
+  ]
+}

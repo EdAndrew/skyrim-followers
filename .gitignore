@@ -1,0 +1,40 @@
+# MO2 / build output
+build/
+dist/
+out/
+*.esp
+*.esm
+*.esl
+*.bsa
+*.ba2
+*.seq
+*_*.STRINGS
+*_*.DLSTRINGS
+*_*.ILSTRINGS
+
+# Third-party / derived binary assets: code-only repository
+*.7z
+*.zip
+*.rar
+*.dds
+*.nif
+*.jslot
+*.hkx
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.gif
+*.psd
+
+# Editor / OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Tool caches
+__pycache__/
+*.pyc
+.node_modules/

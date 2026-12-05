@@ -1,0 +1,34 @@
+{
+  "name": "PSY Percy - Wood Elf Ranger Idle",
+  "author": "skyrim-followers",
+  "description": "Actor-specific third-person idle replacement for PSY_Posy.esp actor base 0x803. Uses an already installed local idle clip; no binary animation asset is stored in this repository.",
+  "priority": 210000,
+  "interruptible": true,
+  "replacementAnimDatas": [
+    {
+      "projectName": "DefaultFemale",
+      "path": "data\\meshes\\actors\\character\\animations\\OpenAnimationReplacer\\Ashe - Crystal Heart\\AsheMovements\\Idle Random 01\\Female",
+      "variantMode": 0,
+      "variantStateScope": 1,
+      "blendBetweenVariants": false,
+      "resetRandomOnLoopOrEcho": true,
+      "sharePlayedHistory": false,
+      "variants": [
+        {
+          "filename": "mt_idle.hkx",
+          "playOnce": false
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "IsActorBase",
+      "requiredVersion": "1.0.0.0",
+      "Actor base": {
+        "pluginName": "PSY_Posy.esp",
+        "formID": "803"
+      }
+    }
+  ]
+}

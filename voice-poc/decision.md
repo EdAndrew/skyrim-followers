@@ -2,7 +2,7 @@
 
 | 项目 | 决定 |
 |---|---|
-| 状态 | 已选择并锁定 |
+| 状态 | POC 通过；音色已选择并锁定 |
 | 音色 | `af_bella` |
 | 模型 | `hexgrad/Kokoro-82M` |
 | lang_code | `a`（American English） |
@@ -52,3 +52,9 @@ Kokoro-82M 官方列出：
 此扩展试听只用于比较；`af_bella` 仍是当前锁定音色。只有用户明确改选时才更新本决策与 manifest。
 
 用户听完 15 个全量女声后确认：**保持 af_bella**。最终决定不更换音色；`manifest-full.json` 已标记 `final_voice = af_bella`、`final_decision = kept_current_voice`。
+
+## P1 结论
+
+用户确认：**AI 配音 POC 通过，进入 P2 技术方案设计**。
+
+本 POC 已验证的范围：Kokoro-82M 本地生成、固定 synthetic voice 选型、15 个女声候选试听、`af_bella` 锁定、seed/speed/sample rate 固化。LIP、XWM、FUZ 打包与游戏内口型/字幕验收属于 P3/P5，不在本 POC 通过结论中重复声称。

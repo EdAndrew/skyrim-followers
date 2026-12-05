@@ -1,0 +1,481 @@
+{
+  "purpose": "Posy v0.2 voice audition",
+  "model": "hexgrad/Kokoro-82M",
+  "voice_set": "all-female",
+  "lang_codes": [
+    "a",
+    "b"
+  ],
+  "seed": 0,
+  "speed": 1.0,
+  "sample_rate": 24000,
+  "torch_version": "2.15.0+cpu",
+  "selection_status": "expanded_audition",
+  "voices": [
+    {
+      "voice": "af_heart",
+      "lang_code": "a",
+      "note": "US female, official grade A",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_heart.wav",
+      "sha256": "9510af41eff86deabbcc6ea7514c260165d7f7beb0040b025dbab0ba8d3fb068",
+      "sample_rate": 24000,
+      "duration_seconds": 16.575,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 137400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 99000
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 52200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 76800
+        }
+      ]
+    },
+    {
+      "voice": "af_alloy",
+      "lang_code": "a",
+      "note": "US female, official grade C",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_alloy.wav",
+      "sha256": "2f23e461c64bc5465efecdf2e894d553f4b829256f5e38abc7136116f76ea142",
+      "sample_rate": 24000,
+      "duration_seconds": 17.7,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 138600
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 107400
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 61200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 85200
+        }
+      ]
+    },
+    {
+      "voice": "af_aoede",
+      "lang_code": "a",
+      "note": "US female, official grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_aoede.wav",
+      "sha256": "e21f6c8a74c9f17d33188496a048af6b63bf12b4e5f91125f5891671dfd07c94",
+      "sample_rate": 24000,
+      "duration_seconds": 16.475,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 138600
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 97200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 52200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 75000
+        }
+      ]
+    },
+    {
+      "voice": "af_bella",
+      "lang_code": "a",
+      "note": "US female, fire trait, official grade A-",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_bella.wav",
+      "sha256": "3d19c21587ed359756857e9954d0bae21a411adb3489fc5e4e7869debfc37297",
+      "sample_rate": 24000,
+      "duration_seconds": 18.1,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 145800
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 112200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 58200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 85800
+        }
+      ]
+    },
+    {
+      "voice": "af_jessica",
+      "lang_code": "a",
+      "note": "US female, official grade D",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_jessica.wav",
+      "sha256": "b516910889cd6fb9af3c6ad8722109069c79a7576f695c74c3ef6e34d9304074",
+      "sample_rate": 24000,
+      "duration_seconds": 15.3,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 118800
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 91800
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 53400
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 70800
+        }
+      ]
+    },
+    {
+      "voice": "af_kore",
+      "lang_code": "a",
+      "note": "US female, official grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_kore.wav",
+      "sha256": "5354f9de561fc7c392b629dcd7c3afb1986fd9255ff08bde891cda56abb85577",
+      "sample_rate": 24000,
+      "duration_seconds": 16.7,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 144000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 100200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 49800
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 74400
+        }
+      ]
+    },
+    {
+      "voice": "af_nicole",
+      "lang_code": "a",
+      "note": "US female, headphones trait, official grade B-",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_nicole.wav",
+      "sha256": "e9255ac8e717ae36b1f0ae1418babccecc24a5c56e2263aadffcc7340fe758d6",
+      "sample_rate": 24000,
+      "duration_seconds": 24.475,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 216000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 156600
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 72000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 110400
+        }
+      ]
+    },
+    {
+      "voice": "af_nova",
+      "lang_code": "a",
+      "note": "US female, official grade C",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_nova.wav",
+      "sha256": "684024981618f5422c68d6231b594a41962e8069a32a4ed9c83f9d1cd7212d6d",
+      "sample_rate": 24000,
+      "duration_seconds": 17.175,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 134400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 102000
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 60600
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 82800
+        }
+      ]
+    },
+    {
+      "voice": "af_river",
+      "lang_code": "a",
+      "note": "US female, official grade D",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_river.wav",
+      "sha256": "7a90fa5c39af0d9f9a162d091e653596021b1387e7dbb25d8176dfeeb5619e95",
+      "sample_rate": 24000,
+      "duration_seconds": 15.75,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 122400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 94200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 54000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 75000
+        }
+      ]
+    },
+    {
+      "voice": "af_sarah",
+      "lang_code": "a",
+      "note": "US female, official grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_sarah.wav",
+      "sha256": "b24209ea2cfedd545cbafaba20687e39cd8ab433b8e981c0a12f7ccaaa66d0d8",
+      "sample_rate": 24000,
+      "duration_seconds": 18.5,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 149400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 110400
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 63000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 88800
+        }
+      ]
+    },
+    {
+      "voice": "af_sky",
+      "lang_code": "a",
+      "note": "US female, official grade C-, very short training",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/af_sky.wav",
+      "sha256": "623ef0f3cfc87be20082af68fbaed0e8d596c81980b4cb186dd04605992f3144",
+      "sample_rate": 24000,
+      "duration_seconds": 17.175,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 136800
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 105600
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 57000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 80400
+        }
+      ]
+    },
+    {
+      "voice": "bf_alice",
+      "lang_code": "b",
+      "note": "UK female, official grade D",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/bf_alice.wav",
+      "sha256": "48c3c585d5c68f56a561a1bbc25201e87a5604dff7180992a7ae769911ed1959",
+      "sample_rate": 24000,
+      "duration_seconds": 17.05,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 138000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 103800
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 56400
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 78600
+        }
+      ]
+    },
+    {
+      "voice": "bf_emma",
+      "lang_code": "b",
+      "note": "UK female, official grade B-",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/bf_emma.wav",
+      "sha256": "0fc90a711f6dca43481a3451401e2239ffd77ca40bd61361f55f2c4d9095cfe3",
+      "sample_rate": 24000,
+      "duration_seconds": 17.35,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 139800
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 105000
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 58800
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 80400
+        }
+      ]
+    },
+    {
+      "voice": "bf_isabella",
+      "lang_code": "b",
+      "note": "UK female, official grade C",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/bf_isabella.wav",
+      "sha256": "7ab185142be36e8c012a23d6f35a16db4d4ebf5fb13e29a69d67b0bf9618511a",
+      "sample_rate": 24000,
+      "duration_seconds": 17.9,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 143400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 107400
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 60600
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 85800
+        }
+      ]
+    },
+    {
+      "voice": "bf_lily",
+      "lang_code": "b",
+      "note": "UK female, official grade D",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions-full/bf_lily.wav",
+      "sha256": "9c6a233dfc859645b977519cfe84353642332cba4f171ea2a6a9f05251b006af",
+      "sample_rate": 24000,
+      "duration_seconds": 17.075,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 135000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 105000
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 58800
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 78600
+        }
+      ]
+    }
+  ]
+}

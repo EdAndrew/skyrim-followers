@@ -42,4 +42,11 @@ Kokoro-82M 官方列出：
 3. 完成音频规范化、LIP、XWM、FUZ 打包。
 4. 游戏内验收：可听、字幕一致、口型对齐、同一音色稳定。
 
-如需扩展试听全量女声，可另跑一次 audition，但只有用户明确改选时才解锁当前决策。
+## 全量女声扩展试听（2026-12-06）
+
+已按用户要求生成全量女声试听：`voice-poc/auditions-full/` 共 15 个 WAV，`manifest-full.json` 记录清单。
+
+- 美音女声 11 个：`af_heart / af_alloy / af_aoede / af_bella / af_jessica / af_kore / af_nicole / af_nova / af_river / af_sarah / af_sky`
+- 英音女声 4 个：`bf_alice / bf_emma / bf_isabella / bf_lily`
+
+此扩展试听只用于比较；`af_bella` 仍是当前锁定音色。只有用户明确改选时才更新本决策与 manifest。

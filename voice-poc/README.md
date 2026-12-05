@@ -2,6 +2,8 @@
 
 Status: voice selected and locked (`af_bella`). See `decision.md`.
 
+Full-female audition (11 US + 4 UK) is in `auditions-full/`, with `manifest-full.json`. It is provided for comparison only; the locked voice does not change unless the user explicitly reselects.
+
 Each `auditions/<voice>.wav` contains the same four frozen English VO lines, separated by short pauses:
 
 1. `INTRO_04` — invitation to adventure

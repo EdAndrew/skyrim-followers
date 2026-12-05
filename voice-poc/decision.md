@@ -50,3 +50,5 @@ Kokoro-82M 官方列出：
 - 英音女声 4 个：`bf_alice / bf_emma / bf_isabella / bf_lily`
 
 此扩展试听只用于比较；`af_bella` 仍是当前锁定音色。只有用户明确改选时才更新本决策与 manifest。
+
+用户听完 15 个全量女声后确认：**保持 af_bella**。最终决定不更换音色；`manifest-full.json` 已标记 `final_voice = af_bella`、`final_decision = kept_current_voice`。

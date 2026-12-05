@@ -28,6 +28,12 @@ out/
 *.gif
 *.psd
 
+# Local voice POC environment and audio outputs
+.venv*/
+voice-poc/audio/
+voice-poc/auditions/
+*.wav
+
 # Editor / OS
 .idea/
 .vscode/

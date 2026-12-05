@@ -1,0 +1,192 @@
+{
+  "purpose": "Posy v0.2 voice audition",
+  "model": "hexgrad/Kokoro-82M",
+  "lang_code": "a",
+  "seed": 0,
+  "speed": 1.0,
+  "sample_rate": 24000,
+  "torch_version": "2.15.0+cpu",
+  "selection_status": "pending_user_choice",
+  "voices": [
+    {
+      "voice": "af_heart",
+      "note": "Official trait: heart; highest overall grade A",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_heart.wav",
+      "sha256": "9510af41eff86deabbcc6ea7514c260165d7f7beb0040b025dbab0ba8d3fb068",
+      "sample_rate": 24000,
+      "duration_seconds": 16.575,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 137400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 99000
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 52200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 76800
+        }
+      ]
+    },
+    {
+      "voice": "af_bella",
+      "note": "Official trait: fire; overall grade A-, long training",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_bella.wav",
+      "sha256": "7d4eb0e32236af1cb44cb1f56e1025e8b120c9bc188750ee634fbd964c5aa90c",
+      "sample_rate": 24000,
+      "duration_seconds": 18.1,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 145800
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 112200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 58200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 85800
+        }
+      ]
+    },
+    {
+      "voice": "af_nicole",
+      "note": "Official trait: headphones; overall grade B-",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_nicole.wav",
+      "sha256": "3c4d245424dda91d78113f180eb6e7faf4b0c5836f21793b445269d1a32467bc",
+      "sample_rate": 24000,
+      "duration_seconds": 24.475,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 216000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 156600
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 72000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 110400
+        }
+      ]
+    },
+    {
+      "voice": "af_aoede",
+      "note": "Bright female voice; overall grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_aoede.wav",
+      "sha256": "a28311d19dd0e9ce705e65b53e4b77861c08352efc4400c8d2289922cbad888d",
+      "sample_rate": 24000,
+      "duration_seconds": 16.475,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 138600
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 97200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 52200
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 75000
+        }
+      ]
+    },
+    {
+      "voice": "af_kore",
+      "note": "Female voice; overall grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_kore.wav",
+      "sha256": "b3f55fbbbfcb1b93c277c92931ada19f9cbcf8328b134fb8a2650da188c7fc15",
+      "sample_rate": 24000,
+      "duration_seconds": 16.7,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 144000
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 100200
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 49800
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 74400
+        }
+      ]
+    },
+    {
+      "voice": "af_sarah",
+      "note": "Female voice; overall grade C+",
+      "path": "D:/github/skyrim-followers/voice-poc/auditions/af_sarah.wav",
+      "sha256": "bb93d0ea9f944121c845d6f1fbdd6251ab166a1e903566d22d1f00034505718e",
+      "sample_rate": 24000,
+      "duration_seconds": 18.5,
+      "lines": [
+        {
+          "id": "INTRO_04",
+          "text": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+          "samples": 149400
+        },
+        {
+          "id": "TAVERN_01",
+          "text": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+          "samples": 110400
+        },
+        {
+          "id": "COMBAT_01",
+          "text": "Out of the way—I've got this!",
+          "samples": 63000
+        },
+        {
+          "id": "SNEAK_01",
+          "text": "I'm crouching fine. The ground's just uneven.",
+          "samples": 88800
+        }
+      ]
+    }
+  ]
+}

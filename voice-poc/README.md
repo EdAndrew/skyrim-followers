@@ -1,6 +1,6 @@
 # Posy voice audition POC
 
-Status: pending user selection.
+Status: voice selected and locked (`af_bella`). See `decision.md`.
 
 Each `auditions/<voice>.wav` contains the same four frozen English VO lines, separated by short pauses:
 

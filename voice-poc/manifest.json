@@ -6,7 +6,11 @@
   "speed": 1.0,
   "sample_rate": 24000,
   "torch_version": "2.15.0+cpu",
-  "selection_status": "pending_user_choice",
+  "selection_status": "selected",
+  "selected_voice": "af_bella",
+  "selected_at": "2026-12-06T01:31:01+08:00",
+  "selection_reason": "User selected after audition; official fire trait and A- grade fit Posy's bright, mischievous tone.",
+  "locked": true,
   "voices": [
     {
       "voice": "af_heart",

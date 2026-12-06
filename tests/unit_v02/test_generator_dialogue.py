@@ -117,6 +117,10 @@ class GeneratorDialogueTests(unittest.TestCase):
         self.assertIn(b"pDialogueFollower", vmad)
         self.assertEqual([ctda(v)["value"] for v in self.infos[0x870]["subs"]["CTDA"] if ctda(v)["func"] == 71], [0.0])
         self.assertEqual([ctda(v)["value"] for v in self.infos[0x873]["subs"]["CTDA"] if ctda(v)["func"] == 71], [1.0])
+        wait = [ctda(v) for v in self.infos[0x871]["subs"]["CTDA"]]
+        lead = [ctda(v) for v in self.infos[0x872]["subs"]["CTDA"]]
+        self.assertTrue(any(c["func"] == 14 and c["param1"] == 95 and c["flags"] == 0 for c in wait))
+        self.assertTrue(any(c["func"] == 14 and c["param1"] == 95 and c["flags"] == 32 for c in lead))
         topics = {zstr(r["subs"]["EDID"][0]) for r in records_by_sig(self.records, "DIAL")}
         self.assertTrue({"PSY_v02_FollowMe", "PSY_v02_WaitHere",
                          "PSY_v02_LeadWay", "PSY_v02_Dismiss"} <= topics)

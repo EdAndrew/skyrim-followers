@@ -152,19 +152,15 @@ def merge_spec(spec, config, lines):
     # so DialogueFollowerScript still handles recruit/wait/follow/dismiss.
     for opt in config.get("followerOptions", []):
         props = []
-        if opt["script"] == "TIF__PSY_Follow":
-            props.append({"name": "pDialogueFollower", "form": "Skyrim.esm|0x000750BA"})
-        elif opt["script"] == "TIF__PSY_Dismiss":
+        if opt["script"] in ("TIF__PSY_Follow", "TIF__PSY_Wait",
+                             "TIF__PSY_Lead", "TIF__PSY_Dismiss"):
             props.append({"name": "pDialogueFollower", "form": "Skyrim.esm|0x000750BA"})
         row = {
             "key": opt["edid"], "id": opt["infoId"], "text": opt["text"],
             "scriptName": opt["script"], "scriptProperties": props,
             "conditions": [
                 {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
-                # Our own follower-state GLOB avoids NFF/Warband faction quirks.
-                {"func": opt["condition"]["func"], "form": opt["condition"]["form"],
-                 "op": "==", "value": opt["condition"]["value"]},
-            ],
+            ] + [dict(x) for x in opt["conditions"]],
         }
         topic = {
             "edid": opt["edid"], "id": opt["id"], "kind": "custom",

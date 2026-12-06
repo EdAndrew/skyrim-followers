@@ -26,7 +26,7 @@ LANG_CODES = {"en": "english", "zh": "chinese", "fr": "french", "de": "german", 
               "pl": "polish", "ru": "russian", "es": "spanish"}
 # Condition function indices verified against CK output (specimens: CK test plugin, Skyrim.esm INFO conditions).
 # Add others only after checking a specimen (scripts/esp_dump.py --raw, uint16 at CTDA offset 8).
-FUNCS = {"GetInFaction": 71, "GetIsID": 72, "GetFactionRank": 73, "GetGlobalValue": 74,
+FUNCS = {"GetActorValue": 14, "GetInFaction": 71, "GetIsID": 72, "GetFactionRank": 73, "GetGlobalValue": 74,
          "GetRandomPercent": 77,
          "GetPlayerTeammate": 453,   # 453 verified in My Home Is Your Home.esp (SE CK)
          "HasKeyword": 560}          # 560 verified in Skyrim.esm: all 625 INFO conditions on ActorTypeNPC (0x013794) and all 6 on ActorTypeAnimal (0x013798) use it

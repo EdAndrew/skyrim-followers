@@ -24,5 +24,7 @@ bool Function IsSneaking()
 EndFunction
 bool Function IsPlayerTeammate()
 EndFunction
+Function EvaluatePackage()
+EndFunction
 Function Say(Topic akTopic)
 EndFunction

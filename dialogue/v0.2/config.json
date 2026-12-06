@@ -111,16 +111,18 @@
         "en": "Lead the way.",
         "zh": "带路吧。"
       },
-      "condition": {
-        "func": "GetInFaction",
-        "form": "Skyrim.esm|0x0005C84E",
-        "value": 0
-      },
       "property": "pDialogueFollower",
       "branch": {
         "edid": "PSY_v02_FollowMeBranch",
         "id": "0x912"
-      }
+      },
+      "conditions": [
+        {
+          "func": "GetInFaction",
+          "form": "Skyrim.esm|0x0005C84E",
+          "value": 0
+        }
+      ]
     },
     {
       "edid": "PSY_v02_WaitHere",
@@ -135,16 +137,24 @@
         "en": "I'll stay put.",
         "zh": "我就待在这儿。"
       },
-      "condition": {
-        "func": "GetInFaction",
-        "form": "Skyrim.esm|0x0005C84E",
-        "value": 1
-      },
       "property": "DialogueFollower",
       "branch": {
         "edid": "PSY_v02_WaitHereBranch",
         "id": "0x913"
-      }
+      },
+      "conditions": [
+        {
+          "func": "GetInFaction",
+          "form": "Skyrim.esm|0x0005C84E",
+          "value": 1
+        },
+        {
+          "func": "GetActorValue",
+          "param": 95,
+          "op": "==",
+          "value": 0
+        }
+      ]
     },
     {
       "edid": "PSY_v02_LeadWay",
@@ -159,16 +169,24 @@
         "en": "Right behind you.",
         "zh": "我跟在你后面。"
       },
-      "condition": {
-        "func": "GetInFaction",
-        "form": "Skyrim.esm|0x0005C84E",
-        "value": 1
-      },
       "property": "DialogueFollower",
       "branch": {
         "edid": "PSY_v02_LeadWayBranch",
         "id": "0x914"
-      }
+      },
+      "conditions": [
+        {
+          "func": "GetInFaction",
+          "form": "Skyrim.esm|0x0005C84E",
+          "value": 1
+        },
+        {
+          "func": "GetActorValue",
+          "param": 95,
+          "op": "!=",
+          "value": 0
+        }
+      ]
     },
     {
       "edid": "PSY_v02_Dismiss",
@@ -183,16 +201,18 @@
         "en": "As you wish.",
         "zh": "如你所愿。"
       },
-      "condition": {
-        "func": "GetInFaction",
-        "form": "Skyrim.esm|0x0005C84E",
-        "value": 1
-      },
       "property": "pDialogueFollower",
       "branch": {
         "edid": "PSY_v02_DismissBranch",
         "id": "0x915"
-      }
+      },
+      "conditions": [
+        {
+          "func": "GetInFaction",
+          "form": "Skyrim.esm|0x0005C84E",
+          "value": 1
+        }
+      ]
     }
   ],
   "sceneTopics": {

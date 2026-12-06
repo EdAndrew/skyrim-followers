@@ -120,6 +120,32 @@ def merge_spec(spec, config, lines):
     return spec
 
 
+def voice_file_map(config, lines):
+    """FUZ names follow Skyrim's TopicEDID__INFOID_1 convention.
+
+    INFO has no editorID in generated records; the engine resolves voice by
+    parent DIAL editorID + local INFO formID. Verified against Sofia Follower.
+    """
+    intro_topic = {
+        "INTRO_01": "PSY_v02_IntroHello", "INTRO_02": "PSY_v02_IntroHello",
+        "INTRO_03": "PSY_v02_IntroHello", "INTRO_04": "PSY_v02_IntroHello",
+        "INTRO_REASK": "PSY_v02_IntroReask",
+        "INTRO_ACCEPT": "PSY_v02_IntroYes", "INTRO_DECLINE": "PSY_v02_IntroNo",
+    }
+    result = {}
+    for line in lines:
+        topic = intro_topic.get(line["id"])
+        if not topic:
+            topic = "PSY_v02_Ambient_" + line["scene"]
+        local = int(line["infoId"], 16) & 0x00FFFFFF
+        result[line["id"]] = {
+            "topic": topic,
+            "infoId": line["infoId"],
+            "fuz": f"{topic}__{local:08X}_1.fuz",
+        }
+    return result
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -127,12 +153,17 @@ def main():
     ap.add_argument("--config", default="dialogue/v0.2/config.json")
     ap.add_argument("--lines", default="dialogue/v0.2/lines.json")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--voice-map", help="write line ID -> FUZ filename map")
     a = ap.parse_args()
     base = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     cfg, lines = load_pair(a.config, a.lines)
     merged = merge_spec(base, cfg, lines)
     Path(a.out).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"merged spec: {a.out} (topics={len(merged['topics'])})")
+    if a.voice_map:
+        vmap = voice_file_map(cfg, lines)
+        Path(a.voice_map).write_text(json.dumps(vmap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"voice map: {a.voice_map} ({len(vmap)} lines)")
 
 
 if __name__ == "__main__":

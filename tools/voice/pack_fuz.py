@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Encode selected WAVs to FUZ (LIP -> XWM -> FUZ).
+"""Encode selected WAVs to FUZ with local Skyrim LipGen tools.
 
-Requires:
-  - lip_tool: CK -GenerateLips or FaceFXWrapper command template
-  - xwmaencode: xWMAEncode.exe path
-  - fuz_tool: fuz_extractor.exe or LIPFuzer command template
-
-Command templates use {wav}, {xwm}, {lip}, {fuz}, {text} placeholders.
-No binary tool paths are guessed; pass them explicitly.
+Verified tools on this machine:
+  LipGenerator.exe wav text -Language:USEnglish -OutputFileName:<lip>
+  xWMAEncode.exe <wav> <xwm>
+  fuz_extractor.exe -c <fuz> <lip> <xwm>
 """
 import argparse
 import hashlib
 import json
-import shlex
 import subprocess
 from pathlib import Path
+
+LIP_GENERATOR = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/LipGenerator.exe"
+XWMA_ENCODE = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/Audio/xwmaencode.exe"
+FUZ_EXTRACTOR = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/fuz_extractor.exe"
 
 
 def sha256(path: Path) -> str:
@@ -25,26 +25,18 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def run(template: str, **kw) -> None:
-    if not template:
-        return
-    cmd = template.format(**kw)
-    subprocess.run(shlex.split(cmd, posix=False), check=True)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lines", default="dialogue/v0.2/lines.json")
+    ap.add_argument("--voice-map", default="dialogue/v0.2/voice_files.json")
     ap.add_argument("--selected", default="voice-work/selected")
     ap.add_argument("--out", default="voice-work/fuz")
-    ap.add_argument("--lip-template", default="", help="e.g. FaceFXWrapper.exe -i {wav} -t {text} -o {lip}")
-    ap.add_argument("--xwmaencode", default="E:/games/tools/xTranslator 1.3.9a/_xTranslator/Tools/xWMAEncode.exe")
-    ap.add_argument("--fuz-template", default="", help="e.g. fuz_extractor.exe -c {fuz} {xwm} {lip}")
     ap.add_argument("--manifest", default="voice-work/fuz_manifest.json")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
 
     lines = json.loads(Path(a.lines).read_text(encoding="utf-8"))["lines"]
+    vmap = json.loads(Path(a.voice_map).read_text(encoding="utf-8"))
     if a.limit:
         lines = lines[:a.limit]
     selected = Path(a.selected)
@@ -52,6 +44,10 @@ def main() -> None:
     work = out / "work"
     for p in (out, work):
         p.mkdir(parents=True, exist_ok=True)
+
+    for tool in (LIP_GENERATOR, XWMA_ENCODE, FUZ_EXTRACTOR):
+        if not Path(tool).is_file():
+            raise SystemExit(f"missing required tool: {tool}")
 
     records = []
     for line in lines:
@@ -61,18 +57,28 @@ def main() -> None:
             raise SystemExit(f"missing normalized WAV: {wav}")
         lip = work / f"{lid}.lip"
         xwm = work / f"{lid}.xwm"
-        fuz = out / f"{lid}.fuz"
-        run(a.lip_template, wav=str(wav), lip=str(lip), text=line["text"]["en"], fuz=str(fuz))
-        if not a.lip_template:
-            raise SystemExit("lip template required; no guessing LIP generator")
-        subprocess.run([a.xwmaencode, str(wav), str(xwm)], check=True)
-        run(a.fuz_template, fuz=str(fuz), xwm=str(xwm), lip=str(lip), wav=str(wav))
-        if not a.fuz_template:
-            raise SystemExit("FUZ template required; no guessing packer")
-        records.append({"id": lid, "fuz": fuz.name, "sha256": sha256(fuz)})
-        print(f"{lid}: {fuz.name}")
+        fuz = out / vmap[lid]["fuz"]
 
-    manifest = {"lines": records}
+        subprocess.run([
+            LIP_GENERATOR, str(wav), line["text"]["en"],
+            "-Language:USEnglish", f"-OutputFileName:{lip}",
+        ], check=True)
+        subprocess.run([XWMA_ENCODE, str(wav), str(xwm)], check=True)
+        subprocess.run([FUZ_EXTRACTOR, "-c", str(fuz), str(lip), str(xwm)], check=True)
+        if not fuz.is_file() or fuz.stat().st_size == 0:
+            raise SystemExit(f"FUZ not created: {fuz}")
+
+        records.append({
+            "id": lid, "topic": vmap[lid]["topic"], "infoId": vmap[lid]["infoId"],
+            "fuz": fuz.name, "sha256": sha256(fuz),
+        })
+        print(f"{lid}: {fuz.name} ({fuz.stat().st_size} bytes)")
+
+    manifest = {
+        "model": "hexgrad/Kokoro-82M", "voice": "af_bella",
+        "tools": {"lip": LIP_GENERATOR, "xwm": XWMA_ENCODE, "fuz": FUZ_EXTRACTOR},
+        "lines": records,
+    }
     Path(a.manifest).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

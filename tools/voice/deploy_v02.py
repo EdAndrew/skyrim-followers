@@ -51,9 +51,11 @@ def main() -> None:
     if Path(a.fuz).is_dir():
         fuzdir = mod / "Sound" / "Voice" / "PSY_Posy.esp" / "FemaleYoungEager"
         fuzdir.mkdir(parents=True, exist_ok=True)
+        for old in fuzdir.glob("*.fuz"):
+            old.unlink()
         for f in sorted(Path(a.fuz).glob("*.fuz")):
             shutil.copy2(f, fuzdir / f.name)
-        print(f"FUZ copied: {len(list(Path(a.fuz).glob('*.fuz')))}")
+        print(f"FUZ copied: {len(list(fuzdir.glob('*.fuz')))}")
     if Path(a.scripts).is_dir():
         copy_tree(Path(a.scripts), mod / "Scripts")
     print(f"deployed: {mod}")

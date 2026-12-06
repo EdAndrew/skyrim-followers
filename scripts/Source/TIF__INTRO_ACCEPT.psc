@@ -4,7 +4,7 @@ Scriptname TIF__INTRO_ACCEPT Extends TopicInfo Hidden
 GlobalVariable Property PSY_v02_IntroState Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
-    Debug.Trace("PSYDBG intro accept begin")
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG intro accept begin")
     PSY_v02_IntroState.SetValueInt(1)
-    Debug.Trace("PSYDBG intro accept done")
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG intro accept done")
 EndFunction

@@ -30,13 +30,13 @@ Actor Property Posy Auto
 bool wasInCombat = false
 
 Event OnInit()
-    Debug.Trace("PSYDBG OnInit")
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG OnInit")
     RebindRuntimeForms()
     RegisterForSingleUpdate(1.0)
 EndEvent
 
 Function RebindRuntimeForms()
-    Debug.Trace("PSYDBG rebind begin")
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG rebind begin")
     ; Existing saves keep old VMAD property values. Re-resolve every runtime
     ; object from the plugin itself so data-only edits take effect after reload.
     Posy = Game.GetFormFromFile(0x00000806, "PSY_Posy.esp") as Actor
@@ -62,31 +62,31 @@ Function RebindRuntimeForms()
     if PSY_v02_CooldownSeconds
         PSY_v02_CooldownSeconds.SetValue(15.0)
     endif
-    Debug.Trace("PSYDBG rebind done Posy=" + Posy + " topics=" + PSY_v02_Topic_town)
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG rebind done Posy=" + Posy + " topics=" + PSY_v02_Topic_town)
 EndFunction
 
 Event OnUpdate()
     RebindRuntimeForms()
     if !Posy || Posy.IsDead()
-        Debug.Trace("PSYDBG update no Posy")
+        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update no Posy")
         RegisterForSingleUpdate(10.0)
         return
     endif
     if Utility.IsInMenuMode() || Posy.IsInDialogueWithPlayer() || Game.GetPlayer().IsInDialogueWithPlayer()
-        Debug.Trace("PSYDBG update menu/dialogue")
+        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update menu/dialogue")
         RegisterForSingleUpdate(1.0)
         return
     endif
 
     bool inCombat = Posy.IsInCombat()
-    Debug.Trace("PSYDBG update combat=" + inCombat + " was=" + wasInCombat)
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update combat=" + inCombat + " was=" + wasInCombat)
     if inCombat && !wasInCombat
         TrySay(0, true)
     elseif !inCombat && wasInCombat
         TrySay(1, true)
     else
         int iScene = DetectScene()
-        Debug.Trace("PSYDBG scene=" + iScene)
+        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG scene=" + iScene)
         if iScene >= 0
             TrySay(iScene, false)
         endif
@@ -125,18 +125,18 @@ EndFunction
 Function TrySay(int aiScene, bool abForce)
     int roll = Utility.RandomInt(0, 999)
     if !abForce && roll < PSY_v02_NoTriggerPermille.GetValueInt()
-        Debug.Trace("PSYDBG say skipped by roll")
+        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say skipped by roll")
         return
     endif
     int line = Utility.RandomInt(0, 4)
     PSY_v02_AmbientScene.SetValueInt(aiScene)
     PSY_v02_AmbientLine.SetValueInt(line)
     Topic t = TopicForScene(aiScene)
-    Debug.Trace("PSYDBG say scene=" + aiScene + " line=" + line + " topic=" + t)
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say scene=" + aiScene + " line=" + line + " topic=" + t)
     if t
         Posy.Say(t)
     else
-        Debug.Trace("PSYDBG say topic missing")
+        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say topic missing")
     endif
 EndFunction
 

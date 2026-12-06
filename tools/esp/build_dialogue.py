@@ -142,6 +142,37 @@ def merge_spec(spec, config, lines):
             "branchRef": branch["edid"], "responses": [choice],
         })
 
+    # Restore vanilla follower commands with custom VoiceType. Each menu entry
+    # is a custom topic scoped to Posy and reuses a CK-made vanilla TIF fragment
+    # so DialogueFollowerScript still handles recruit/wait/follow/dismiss.
+    follower_branch = {"edid": "PSY_v02_FollowerBranch", "id": "0x912"}
+    for opt in config.get("followerOptions", []):
+        props = [{"name": opt["property"], "form": "Skyrim.esm|0x000750BA"}]
+        if opt["script"] == "TIF__0005C826":
+            props.append({"name": "DismissedFollowerFaction", "form": "Skyrim.esm|0x0005C84C"})
+        row = {
+            "key": opt["edid"], "id": opt["infoId"], "text": opt["text"],
+            "scriptName": opt["script"], "scriptProperties": props,
+            "conditions": [
+                {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
+                {"func": "GetInFaction", "form": opt["condition"]["faction"],
+                 "op": "==", "value": opt["condition"]["value"]},
+            ],
+        }
+        if opt["edid"] == "PSY_v02_FollowMe":
+            row["conditions"].append(
+                {"func": "GetInFaction", "form": "Skyrim.esm|0x0005C84E", "op": "==", "value": 0})
+        topic = {
+            "edid": opt["edid"], "id": opt["id"], "kind": "custom",
+            "quest": qname, "prompt": opt["prompt"], "priority": 50,
+            "responses": [row],
+        }
+        if opt["edid"] == "PSY_v02_FollowMe":
+            topic["branch"] = follower_branch
+        else:
+            topic["branchRef"] = follower_branch["edid"]
+        spec["topics"].append(topic)
+
     # Ambient idle topics: one per scene, five INFOs gated on AmbientLine
     scene_ids = config["sceneTopics"]
     for scene, meta in scene_ids.items():

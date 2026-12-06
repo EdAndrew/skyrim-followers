@@ -29,9 +29,9 @@ class GeneratorDialogueTests(unittest.TestCase):
     def test_record_counts(self):
         self.assertEqual(len(records_by_sig(self.records, "GLOB")), 5)
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
-        self.assertEqual(len(records_by_sig(self.records, "DIAL")), 16)
-        self.assertEqual(len(records_by_sig(self.records, "INFO")), 52)
-        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 1)
+        self.assertEqual(len(records_by_sig(self.records, "DIAL")), 20)
+        self.assertEqual(len(records_by_sig(self.records, "INFO")), 56)
+        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 2)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 1)
 
     def test_seq_generated(self):
@@ -88,6 +88,29 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertTrue(conds, line["id"])
             self.assertTrue(any(c["func"] == GLOB_FUNC and c["param1"] == 0x07000809
                                 for c in conds), line["id"])
+
+
+    def test_follower_options_restored_for_posy(self):
+        expected = {
+            0x870: b"TIF__000D8DDF",
+            0x871: b"DLC2_TIF__02038B46",
+            0x872: b"DLC2_TIF__02038B45",
+            0x873: b"TIF__0005C826",
+        }
+        for local, script in expected.items():
+            info = self.infos[local]
+            vmad = b"".join(info["subs"].get("VMAD", []))
+            self.assertIn(script, vmad, hex(local))
+            self.assertIn((0x000750BA).to_bytes(4, "little"), vmad, hex(local))
+            conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
+            self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803 for c in conds), hex(local))
+            self.assertTrue(any(c["func"] == 71 for c in conds), hex(local))
+        vmad = b"".join(self.infos[0x873]["subs"].get("VMAD", []))
+        self.assertIn(b"DismissedFollowerFaction", vmad)
+        self.assertIn((0x0005C84C).to_bytes(4, "little"), vmad)
+        topics = {zstr(r["subs"]["EDID"][0]) for r in records_by_sig(self.records, "DIAL")}
+        self.assertTrue({"PSY_v02_FollowMe", "PSY_v02_WaitHere",
+                         "PSY_v02_LeadWay", "PSY_v02_Dismiss"} <= topics)
 
     def test_fragment_vmad(self):
         for local, script in ((0x824, "TIF__INTRO_ACCEPT"), (0x825, "TIF__INTRO_DECLINE")):

@@ -483,11 +483,13 @@ def build(raw_spec, lang):
             for name in r.get("flags", []):
                 info_flags |= INFO_FLAGS[name]
             body = sub("ENAM", struct.pack("<I", info_flags))
-            if r.get("actions"):
+            if r.get("scriptName"):
                 props = []
                 for p in r.get("scriptProperties", []):
-                    props.append((p["name"], 1, vmad_prop_object(p["form"])))
-                body += vmad_info_begin(info_id, r.get("scriptName"), props)
+                    ref = p["form"]
+                    value = int(ref, 16) if isinstance(ref, str) and ref.lower().startswith("0x") else spec.fid(ref)
+                    props.append((p["name"], 1, vmad_prop_object(value)))
+                body += vmad_info_begin(info_id, r["scriptName"], props)
             body += sub("PNAM", struct.pack("<I", previous))   # chain = response order
             previous = info_id
             body += sub("CNAM", b"\0")

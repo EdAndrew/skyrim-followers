@@ -92,6 +92,84 @@
       "kind": "custom"
     }
   },
+  "followerOptions": [
+    {
+      "edid": "PSY_v02_FollowMe",
+      "id": "0x860",
+      "infoId": "0x870",
+      "script": "TIF__000D8DDF",
+      "prompt": {
+        "en": "Follow me.",
+        "zh": "跟着我，我需要你的帮助。"
+      },
+      "text": {
+        "en": "Lead the way.",
+        "zh": "带路吧。"
+      },
+      "condition": {
+        "faction": "Skyrim.esm|0x0005C84D",
+        "value": 1
+      },
+      "property": "pDialogueFollower"
+    },
+    {
+      "edid": "PSY_v02_WaitHere",
+      "id": "0x861",
+      "infoId": "0x871",
+      "script": "DLC2_TIF__02038B46",
+      "prompt": {
+        "en": "Wait here.",
+        "zh": "在这里等着。"
+      },
+      "text": {
+        "en": "I'll stay put.",
+        "zh": "我就待在这儿。"
+      },
+      "condition": {
+        "faction": "Skyrim.esm|0x0005C84E",
+        "value": 1
+      },
+      "property": "DialogueFollower"
+    },
+    {
+      "edid": "PSY_v02_LeadWay",
+      "id": "0x862",
+      "infoId": "0x872",
+      "script": "DLC2_TIF__02038B45",
+      "prompt": {
+        "en": "Lead the way.",
+        "zh": "带路吧。"
+      },
+      "text": {
+        "en": "Right behind you.",
+        "zh": "我跟在你后面。"
+      },
+      "condition": {
+        "faction": "Skyrim.esm|0x0005C84E",
+        "value": 1
+      },
+      "property": "DialogueFollower"
+    },
+    {
+      "edid": "PSY_v02_Dismiss",
+      "id": "0x863",
+      "infoId": "0x873",
+      "script": "TIF__0005C826",
+      "prompt": {
+        "en": "We should part ways.",
+        "zh": "我们暂且分开吧。"
+      },
+      "text": {
+        "en": "As you wish.",
+        "zh": "如你所愿。"
+      },
+      "condition": {
+        "faction": "Skyrim.esm|0x0005C84E",
+        "value": 1
+      },
+      "property": "pDialogueFollower"
+    }
+  ],
   "sceneTopics": {
     "tavern": {
       "id": "0x0814",

@@ -54,13 +54,13 @@ Function RebindRuntimeForms()
     PSY_v02_Topic_night = Game.GetFormFromFile(0x0000081A, "PSY_Posy.esp") as Topic
     PSY_v02_Topic_follow_travel = Game.GetFormFromFile(0x0000081B, "PSY_Posy.esp") as Topic
 
-    ; Saves persist global values, so data-only edits are not enough. Force
-    ; the test/acceptance settings on every update.
+    ; Saves persist global values, so data-only edits are not enough. Restore
+    ; the default 20% trigger / 75s cooldown on every update.
     if PSY_v02_NoTriggerPermille
-        PSY_v02_NoTriggerPermille.SetValueInt(0)
+        PSY_v02_NoTriggerPermille.SetValueInt(800)
     endif
     if PSY_v02_CooldownSeconds
-        PSY_v02_CooldownSeconds.SetValue(15.0)
+        PSY_v02_CooldownSeconds.SetValue(75.0)
     endif
     MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG rebind done Posy=" + Posy + " topics=" + PSY_v02_Topic_town)
 EndFunction
@@ -81,9 +81,9 @@ Event OnUpdate()
     bool inCombat = Posy.IsInCombat()
     MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update combat=" + inCombat + " was=" + wasInCombat)
     if inCombat && !wasInCombat
-        TrySay(0, true)
+        TrySay(0, false)
     elseif !inCombat && wasInCombat
-        TrySay(1, true)
+        TrySay(1, false)
     else
         int iScene = DetectScene()
         MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG scene=" + iScene)
@@ -92,8 +92,7 @@ Event OnUpdate()
         endif
     endif
     wasInCombat = inCombat
-    ; 100% validation mode: NoTrigger=0, but respect the configured cooldown
-    ; so voice clips do not overlap every second.
+    ; Default mode: 20% trigger probability and 75s cooldown.
     RegisterForSingleUpdate(PSY_v02_CooldownSeconds.GetValue())
 EndEvent
 

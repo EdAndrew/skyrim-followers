@@ -13,8 +13,8 @@
     "flags": 2
   },
   "ambient": {
-    "noTriggerPermille": 0,
-    "cooldownSeconds": 15,
+    "noTriggerPermille": 800,
+    "cooldownSeconds": 75,
     "defaultWeights": [
       0.3,
       0.25,
@@ -42,12 +42,12 @@
     "PSY_v02_NoTriggerPermille": {
       "id": "0x80A",
       "type": "short",
-      "value": 0
+      "value": 800
     },
     "PSY_v02_CooldownSeconds": {
       "id": "0x80B",
       "type": "float",
-      "value": 15.0
+      "value": 75.0
     },
     "PSY_v02_FollowerState": {
       "id": "0x80E",

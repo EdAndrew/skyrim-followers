@@ -522,10 +522,12 @@ def build(raw_spec, lang):
         body += sub("TIFC", struct.pack("<I", len(t["responses"])))
         dials += record("DIAL", tid, body) + group(tid, 7, infos)
         Counter.records += 1
-        if kind == "custom" and "branch" in t:
+        if kind == "custom" and t.get("branch"):
             bid = spec.fid(t["branch"]["edid"])
             bbody = sub("EDID", zstr(t["branch"]["edid"])) + sub("QNAM", struct.pack("<I", qid))
-            bbody += sub("TNAM", struct.pack("<I", 0)) + sub("DNAM", struct.pack("<I", 1)) + sub("SNAM", struct.pack("<I", tid))
+            bbody += sub("TNAM", struct.pack("<I", 0))
+            bbody += sub("DNAM", struct.pack("<I", t["branch"].get("flags", 1)))
+            bbody += sub("SNAM", struct.pack("<I", tid))
             branches += record("DLBR", bid, bbody)
             Counter.records += 1
     if dials:

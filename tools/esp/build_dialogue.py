@@ -177,8 +177,9 @@ def merge_spec(spec, config, lines):
         assert len(rows) == 5, (scene, len(rows))
         spec["topics"].append({
             "edid": "PSY_v02_Ambient_" + scene, "id": meta["id"],
-            "kind": meta.get("kind", "idle"),
+            "kind": meta.get("kind", "custom"),
             "quest": qname, "priority": 50,
+            "branch": meta.get("branch"),
             "responses": [response(l, key=l["id"]) for l in rows],
         })
 

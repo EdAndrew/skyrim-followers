@@ -31,7 +31,7 @@ class GeneratorDialogueTests(unittest.TestCase):
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 20)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 56)
-        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 5)
+        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 14)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 1)
 
     def test_seq_generated(self):
@@ -65,12 +65,14 @@ class GeneratorDialogueTests(unittest.TestCase):
                          [0x07000811, 0x07000812])
         self.assertNotIn("invisibleContinue", self._flags(self.infos[0x823]))
 
-    def test_ambient_topics_are_shared_info(self):
+    def test_ambient_topics_are_custom_say_topics(self):
         topics = [r for r in records_by_sig(self.records, "DIAL")
                   if zstr(r["subs"]["EDID"][0]).startswith("PSY_v02_Ambient_")]
         self.assertEqual(len(topics), 9)
         for topic in topics:
-            self.assertEqual(topic["subs"]["SNAM"][0], b"IDAT")
+            self.assertEqual(topic["subs"]["SNAM"][0], b"CUST")
+            self.assertNotIn("FULL", topic["subs"])
+            self.assertIn("BNAM", topic["subs"])
 
     def test_choice_topics_have_prompts(self):
         choice_topics = [r for r in records_by_sig(self.records, "DIAL")

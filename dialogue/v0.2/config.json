@@ -218,39 +218,84 @@
   "sceneTopics": {
     "tavern": {
       "id": "0x0814",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_tavernBranch",
+        "id": "0x920",
+        "flags": 0
+      }
     },
     "combat_start": {
       "id": "0x0815",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_combat_startBranch",
+        "id": "0x921",
+        "flags": 0
+      }
     },
     "combat_victory": {
       "id": "0x0816",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_combat_victoryBranch",
+        "id": "0x922",
+        "flags": 0
+      }
     },
     "campfire": {
       "id": "0x0817",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_campfireBranch",
+        "id": "0x923",
+        "flags": 0
+      }
     },
     "wilderness": {
       "id": "0x0818",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_wildernessBranch",
+        "id": "0x924",
+        "flags": 0
+      }
     },
     "town": {
       "id": "0x0819",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_townBranch",
+        "id": "0x925",
+        "flags": 0
+      }
     },
     "night": {
       "id": "0x081A",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_nightBranch",
+        "id": "0x926",
+        "flags": 0
+      }
     },
     "follow_travel": {
       "id": "0x081B",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_follow_travelBranch",
+        "id": "0x927",
+        "flags": 0
+      }
     },
     "sneak": {
       "id": "0x081C",
-      "kind": "shared"
+      "kind": "custom",
+      "branch": {
+        "edid": "PSY_v02_Ambient_sneakBranch",
+        "id": "0x928",
+        "flags": 0
+      }
     }
   }
 }

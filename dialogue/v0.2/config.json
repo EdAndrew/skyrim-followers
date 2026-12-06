@@ -1,0 +1,108 @@
+{
+  "voice": {
+    "model": "hexgrad/Kokoro-82M",
+    "voice": "af_bella",
+    "lang_code": "a",
+    "seed": 0,
+    "speed": 1.0,
+    "sample_rate": 24000
+  },
+  "ambient": {
+    "noTriggerPermille": 800,
+    "cooldownSeconds": 75,
+    "defaultWeights": [
+      0.3,
+      0.25,
+      0.2,
+      0.15,
+      0.1
+    ]
+  },
+  "globals": {
+    "PSY_v02_IntroState": {
+      "id": "0x807",
+      "type": "short",
+      "value": 0
+    },
+    "PSY_v02_AmbientScene": {
+      "id": "0x808",
+      "type": "short",
+      "value": 0
+    },
+    "PSY_v02_AmbientLine": {
+      "id": "0x809",
+      "type": "short",
+      "value": -1
+    },
+    "PSY_v02_NoTriggerPermille": {
+      "id": "0x80A",
+      "type": "short",
+      "value": 800
+    },
+    "PSY_v02_CooldownSeconds": {
+      "id": "0x80B",
+      "type": "float",
+      "value": 75.0
+    }
+  },
+  "quest": {
+    "edid": "PSY_v02_DialogueQuest",
+    "id": "0x80C"
+  },
+  "topics": {
+    "PSY_v02_IntroHello": {
+      "id": "0x810",
+      "kind": "hello"
+    },
+    "PSY_v02_IntroYes": {
+      "id": "0x811",
+      "kind": "custom"
+    },
+    "PSY_v02_IntroNo": {
+      "id": "0x812",
+      "kind": "custom"
+    },
+    "PSY_v02_IntroReask": {
+      "id": "0x813",
+      "kind": "hello"
+    }
+  },
+  "sceneTopics": {
+    "tavern": {
+      "id": "0x0814",
+      "kind": "idle"
+    },
+    "combat_start": {
+      "id": "0x0815",
+      "kind": "idle"
+    },
+    "combat_victory": {
+      "id": "0x0816",
+      "kind": "idle"
+    },
+    "campfire": {
+      "id": "0x0817",
+      "kind": "idle"
+    },
+    "wilderness": {
+      "id": "0x0818",
+      "kind": "idle"
+    },
+    "town": {
+      "id": "0x0819",
+      "kind": "idle"
+    },
+    "night": {
+      "id": "0x081A",
+      "kind": "idle"
+    },
+    "follow_travel": {
+      "id": "0x081B",
+      "kind": "idle"
+    },
+    "sneak": {
+      "id": "0x081C",
+      "kind": "idle"
+    }
+  }
+}

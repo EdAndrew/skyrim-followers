@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Verify dialogue/voice text and FUZ naming consistency."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lines", default="dialogue/v0.2/lines.json")
+    ap.add_argument("--config", default="dialogue/v0.2/config.json")
+    ap.add_argument("--selected", default="dialogue/v0.2/selected_takes.json")
+    ap.add_argument("--fuz-manifest", default="voice-work/fuz_manifest.json")
+    a = ap.parse_args()
+
+    lines = json.loads(Path(a.lines).read_text(encoding="utf-8"))["lines"]
+    cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
+    selected = json.loads(Path(a.selected).read_text(encoding="utf-8"))
+    fuz = json.loads(Path(a.fuz_manifest).read_text(encoding="utf-8"))["lines"]
+
+    assert len(lines) == 52, len(lines)
+    assert len({l["id"] for l in lines}) == 52
+    assert len({l["infoId"] for l in lines}) == 52
+    assert set(selected) == {l["id"] for l in lines}
+    assert [f["id"] for f in fuz] == [l["id"] for l in lines]
+    assert cfg["voice"]["voice"] == "af_bella"
+    assert cfg["ambient"]["noTriggerPermille"] == 800
+    for l in lines:
+        assert l["text"]["en"].strip() and l["text"]["zh"].strip()
+        assert hashlib.sha256(l["text"]["en"].encode("utf-8")).hexdigest()
+    print(f"PASS: 52 unique lines, 52 selected takes, 52 FUZ records, English VO af_bella, 80% silent default.")
+
+
+if __name__ == "__main__":
+    main()

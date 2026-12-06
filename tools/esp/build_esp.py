@@ -140,6 +140,37 @@ def zstr(text):
     return text.encode("utf-8") + b"\0"
 
 
+def wstr(text):
+    b = text.encode("utf-8")
+    return struct.pack("<H", len(b)) + b
+
+
+def vmad_prop_object(form_id):
+    """Object property value for VMAD objFormat=2 (zero, alias -1, formID)."""
+    return struct.pack("<HHI", 0, 0xFFFF, int(form_id, 16) if isinstance(form_id, str) else int(form_id))
+
+
+def vmad_quest(script_name, properties):
+    """VMAD for a QUST primary script with no fragment stage handlers."""
+    props = properties or []
+    b = struct.pack("<HHH", 5, 2, 1) + wstr(script_name) + b"\x00" + struct.pack("<H", len(props))
+    for name, typ, data in props:
+        b += wstr(name) + struct.pack("<BB", typ, 1) + data
+    return sub("VMAD", b)
+
+
+def vmad_info_begin(form_id, script_name=None, properties=None):
+    """VMAD for an INFO with one Begin fragment (TIF script, Fragment_0)."""
+    name = script_name or f"TIF__{form_id:08X}"
+    props = properties or []
+    b = struct.pack("<HHH", 5, 2, 1) + wstr(name) + b"\x00" + struct.pack("<H", len(props))
+    for pname, typ, data in props:
+        b += wstr(pname) + struct.pack("<BB", typ, 1) + data
+    b += b"\x02" + b"\x01" + wstr(name)          # unknown=2, flags=Begin, fileName
+    b += b"\x01" + wstr(name) + wstr("Fragment_0")  # unknown=1, scriptName, fragmentName
+    return sub("VMAD", b)
+
+
 def sub(tag, data):
     if len(data) > 0xFFFF:
         return b"XXXX" + struct.pack("<HI", 4, len(data)) + tag.encode() + struct.pack("<H", 0) + data
@@ -444,6 +475,11 @@ def build(raw_spec, lang):
             for name in r.get("flags", []):
                 info_flags |= INFO_FLAGS[name]
             body = sub("ENAM", struct.pack("<I", info_flags))
+            if r.get("actions"):
+                props = []
+                for p in r.get("scriptProperties", []):
+                    props.append((p["name"], 1, vmad_prop_object(p["form"])))
+                body += vmad_info_begin(info_id, r.get("scriptName"), props)
             body += sub("PNAM", struct.pack("<I", previous))   # chain = response order
             previous = info_id
             body += sub("CNAM", b"\0")
@@ -492,6 +528,15 @@ def build(raw_spec, lang):
         body = sub("EDID", zstr(q["edid"]))
         if "name" in q:
             body += sub("FULL", text("strings", q["name"]))
+        if "script" in q:
+            props = []
+            for p in q.get("scriptProperties", []):
+                if p.get("type") == "arrayObject":
+                    data = struct.pack("<I", len(p["values"])) + b"".join(vmad_prop_object(v) for v in p["values"])
+                    props.append((p["name"], 11, data))
+                else:
+                    props.append((p["name"], 1, vmad_prop_object(p["form"])))
+            body += vmad_quest(q["script"], props)
         flags = q.get("flags", 0x0101 if q.get("startGameEnabled", True) else 0x0100)
         body += sub("DNAM", struct.pack("<HBB4sI", flags, q.get("priority", 50), q.get("dnamByte", 0x81), bytes(4), 0))
         aliases = q.get("aliases", [])
@@ -539,11 +584,19 @@ def text_languages(node, found):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
+    ap.add_argument("--dialogue", help="dialogue/v0.2/lines.json")
+    ap.add_argument("--config", help="dialogue/v0.2/config.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--l10n-out", help="folder for translation mods (one subfolder per language code)")
     ap.add_argument("--forms", help="write EditorID -> local FormID map (JSON)")
     a = ap.parse_args()
     raw = json.load(open(a.spec, encoding="utf-8"))
+    if a.dialogue and a.config:
+        import build_dialogue
+        cfg, lines = build_dialogue.load_pair(a.config, a.dialogue)
+        raw = build_dialogue.merge_spec(raw, cfg, lines)
+    elif a.dialogue or a.config:
+        die("--dialogue and --config must be supplied together")
     name = os.path.splitext(raw["plugin"])[0]
     # Resolve the NPC specimen template relative to the spec file (both live in esp/src/).
     spec_dir = os.path.dirname(os.path.abspath(a.spec))

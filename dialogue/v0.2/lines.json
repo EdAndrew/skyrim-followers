@@ -1,0 +1,1010 @@
+{
+  "version": "1.0",
+  "source": "docs/architecture/11-v0.2需求文档.md v1.2",
+  "lines": [
+    {
+      "id": "INTRO_01",
+      "kind": "intro",
+      "scene": "intro",
+      "text": {
+        "en": "I'm Posy, from one of Valenwood's old-fashioned tribes. Auri's my sister. She can recite the whole Pact; I can be out the window before she finishes.",
+        "zh": "我叫珀西，瓦伦伍德一个老派部落出来的。阿瑞是我姐姐。她能背一整套盟约，我能在她背完之前翻出窗去。"
+      },
+      "infoId": "0x0820",
+      "flags": [
+        "invisibleContinue"
+      ],
+      "linkTo": "INTRO_02"
+    },
+    {
+      "id": "INTRO_02",
+      "kind": "intro",
+      "scene": "intro",
+      "text": {
+        "en": "I was properly trained: bow, snares, following tracks all day. I'll circle if I can. If they get too close, my sword isn't just decoration.",
+        "zh": "我可是正经学过打猎的：射箭、下套，沿着脚印追一天。能绕我就绕，真贴得太近，我的剑也不是摆设。"
+      },
+      "infoId": "0x0821",
+      "flags": [
+        "invisibleContinue"
+      ],
+      "linkTo": "INTRO_03"
+    },
+    {
+      "id": "INTRO_03",
+      "kind": "intro",
+      "scene": "intro",
+      "text": {
+        "en": "Heard the taverns in Skyrim were lively, so I slipped away to see. Nobody back home knows—not even Auri. Keep it to yourself.",
+        "zh": "听说天际的酒馆热闹，我就溜来玩了。没跟族里说，阿瑞也不知道——你先替我保个密。"
+      },
+      "infoId": "0x0822",
+      "flags": [
+        "invisibleContinue"
+      ],
+      "linkTo": "INTRO_04"
+    },
+    {
+      "id": "INTRO_04",
+      "kind": "intro",
+      "scene": "intro",
+      "text": {
+        "en": "So, where are you headed next? Take me along. I promise I won't pick the most sensible road.",
+        "zh": "喂，你下一站去哪儿？带我一起冒险吧，我保证不替你挑最老实的那条路。"
+      },
+      "infoId": "0x0823"
+    },
+    {
+      "id": "INTRO_ACCEPT",
+      "kind": "choice",
+      "scene": "intro",
+      "text": {
+        "en": "It's settled! When you're ready, call me. I still need to find out how sturdy the rafters are around here.",
+        "zh": "说定了！真要出发再喊我，我还得打听打听这儿的房梁结不结实。"
+      },
+      "prompt": {
+        "en": "All right. You can join the next adventure.",
+        "zh": "好，下趟冒险带上你。"
+      },
+      "infoId": "0x0824",
+      "actions": [
+        {
+          "type": "SetGlobal",
+          "global": "PSY_v02_IntroState",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "INTRO_DECLINE",
+      "kind": "choice",
+      "scene": "intro",
+      "text": {
+        "en": "Oh. Go ahead, then. I haven't heard all the stories in this town yet.",
+        "zh": "哦。那你先走，我还没听完这城里的故事呢。"
+      },
+      "prompt": {
+        "en": "I'd rather travel alone this time.",
+        "zh": "这趟我想一个人走。"
+      },
+      "infoId": "0x0825",
+      "actions": [
+        {
+          "type": "SetGlobal",
+          "global": "PSY_v02_IntroState",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "INTRO_REASK",
+      "kind": "intro",
+      "scene": "intro",
+      "text": {
+        "en": "Last time you wanted to go alone. How about now? I never said I'd only ask once.",
+        "zh": "上回你想一个人走，这回呢？我又没说只问一次。"
+      },
+      "infoId": "0x0826"
+    },
+    {
+      "id": "TAVERN_01",
+      "kind": "ambient",
+      "scene": "tavern",
+      "index": 0,
+      "text": {
+        "en": "If there's no seat, nobody's written 'no sitting' on the rafters.",
+        "zh": "就算没座儿，房梁上可没写‘不准坐’。"
+      },
+      "weight": 0.3,
+      "infoId": "0x0830",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "TAVERN_02",
+      "kind": "ambient",
+      "scene": "tavern",
+      "index": 1,
+      "text": {
+        "en": "The moment the innkeeper turns away, I'll be up that beam.",
+        "zh": "等老板一转身，那根房梁我准能爬上去。"
+      },
+      "weight": 0.25,
+      "infoId": "0x0831",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "TAVERN_03",
+      "kind": "ambient",
+      "scene": "tavern",
+      "index": 2,
+      "text": {
+        "en": "I love a good tall tale—especially when the same fish grows an inch each time it's told.",
+        "zh": "我爱听人吹牛，尤其是同一条鱼每讲一遍就长一寸的时候。"
+      },
+      "weight": 0.2,
+      "infoId": "0x0832",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "TAVERN_04",
+      "kind": "ambient",
+      "scene": "tavern",
+      "index": 3,
+      "text": {
+        "en": "Next time someone says I can't sit still, tell them I'm just very good at changing seats.",
+        "zh": "下回有人说我坐不住，你就替我补一句：她擅长换座儿。"
+      },
+      "weight": 0.15,
+      "infoId": "0x0833",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "TAVERN_05",
+      "kind": "ambient",
+      "scene": "tavern",
+      "index": 4,
+      "text": {
+        "en": "If there are roasted apples, two portions—one for me, one to make Auri scowl.",
+        "zh": "要是有烤苹果，我要两份——一份替阿瑞生气。"
+      },
+      "weight": 0.1,
+      "infoId": "0x0834",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "COMBAT_01",
+      "kind": "ambient",
+      "scene": "combat_start",
+      "index": 0,
+      "text": {
+        "en": "Out of the way—I've got this!",
+        "zh": "让开，我来！"
+      },
+      "weight": 0.3,
+      "infoId": "0x0835",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "COMBAT_02",
+      "kind": "ambient",
+      "scene": "combat_start",
+      "index": 1,
+      "text": {
+        "en": "I'll go around!",
+        "zh": "我绕过去！"
+      },
+      "weight": 0.25,
+      "infoId": "0x0836",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "COMBAT_03",
+      "kind": "ambient",
+      "scene": "combat_start",
+      "index": 2,
+      "text": {
+        "en": "Ha—work!",
+        "zh": "哈，有活儿！"
+      },
+      "weight": 0.2,
+      "infoId": "0x0837",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "COMBAT_04",
+      "kind": "ambient",
+      "scene": "combat_start",
+      "index": 3,
+      "text": {
+        "en": "Don't drift too far!",
+        "zh": "别离我太远！"
+      },
+      "weight": 0.15,
+      "infoId": "0x0838",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "COMBAT_05",
+      "kind": "ambient",
+      "scene": "combat_start",
+      "index": 4,
+      "text": {
+        "en": "Wait for a clean shot!",
+        "zh": "看准了再动！"
+      },
+      "weight": 0.1,
+      "infoId": "0x0839",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "VICTORY_01",
+      "kind": "ambient",
+      "scene": "combat_victory",
+      "index": 0,
+      "text": {
+        "en": "Whew. Quiet at last.",
+        "zh": "呼，总算清静了。"
+      },
+      "weight": 0.3,
+      "infoId": "0x083A",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "VICTORY_02",
+      "kind": "ambient",
+      "scene": "combat_victory",
+      "index": 1,
+      "text": {
+        "en": "I wasn't rattled.",
+        "zh": "我才没慌呢。"
+      },
+      "weight": 0.25,
+      "infoId": "0x083B",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "VICTORY_03",
+      "kind": "ambient",
+      "scene": "combat_victory",
+      "index": 2,
+      "text": {
+        "en": "You alright?",
+        "zh": "你没事吧？"
+      },
+      "weight": 0.2,
+      "infoId": "0x083C",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "VICTORY_04",
+      "kind": "ambient",
+      "scene": "combat_victory",
+      "index": 3,
+      "text": {
+        "en": "Still time for dinner?",
+        "zh": "还赶得上晚饭吧？"
+      },
+      "weight": 0.15,
+      "infoId": "0x083D",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "VICTORY_05",
+      "kind": "ambient",
+      "scene": "combat_victory",
+      "index": 4,
+      "text": {
+        "en": "My lead next time.",
+        "zh": "下回换我带路。"
+      },
+      "weight": 0.1,
+      "infoId": "0x083E",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "CAMP_01",
+      "kind": "ambient",
+      "scene": "campfire",
+      "index": 0,
+      "text": {
+        "en": "Come closer to the fire. Quit breathing smoke over there.",
+        "zh": "往火边挪挪，别站那儿吃烟。"
+      },
+      "weight": 0.3,
+      "infoId": "0x083F",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "CAMP_02",
+      "kind": "ambient",
+      "scene": "campfire",
+      "index": 1,
+      "text": {
+        "en": "Auri always told me to keep back from the fire, then saved me the warmest spot every time.",
+        "zh": "以前阿瑞老叫我离火远点，可她每次都把最暖的地方留给我。"
+      },
+      "weight": 0.25,
+      "infoId": "0x0840",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "CAMP_03",
+      "kind": "ambient",
+      "scene": "campfire",
+      "index": 2,
+      "text": {
+        "en": "We had all sorts of rules before meals. I only remember who saved me an extra bite.",
+        "zh": "我们那儿吃饭前有好些规矩，我到现在只记得谁会给我多留一块。"
+      },
+      "weight": 0.2,
+      "infoId": "0x0841",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "CAMP_04",
+      "kind": "ambient",
+      "scene": "campfire",
+      "index": 3,
+      "text": {
+        "en": "Next time I'll save you half something hot. Don't flatter yourself—my mouth burns.",
+        "zh": "下回有热乎的我给你留一半，别多想，我是嫌嘴烫。"
+      },
+      "weight": 0.15,
+      "infoId": "0x0842",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "CAMP_05",
+      "kind": "ambient",
+      "scene": "campfire",
+      "index": 4,
+      "text": {
+        "en": "Tell me a story. Good or bad, I just want to hear another voice.",
+        "zh": "你讲个故事吧，好不好听另说，我就想听见有人说话。"
+      },
+      "weight": 0.1,
+      "infoId": "0x0843",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "WILD_01",
+      "kind": "ambient",
+      "scene": "wilderness",
+      "index": 0,
+      "text": {
+        "en": "My teacher said read the heel first. Took me a whole summer to stop tracking backwards.",
+        "zh": "师父说看脚印先看跟儿，我练了整整一夏天才不往反方向追。"
+      },
+      "weight": 0.3,
+      "infoId": "0x0844",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "WILD_02",
+      "kind": "ambient",
+      "scene": "wilderness",
+      "index": 1,
+      "text": {
+        "en": "I can follow tracks all day. A rabbit jumping out of the grass still makes me yelp.",
+        "zh": "我能追半天的脚印，草里要是突然蹦出个兔子，我照样得叫。"
+      },
+      "weight": 0.25,
+      "infoId": "0x0845",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "WILD_03",
+      "kind": "ambient",
+      "scene": "wilderness",
+      "index": 2,
+      "text": {
+        "en": "Once I hid so well even Auri couldn't find me—until a squirrel spoke for me. Fine, I yelled first.",
+        "zh": "有回我藏得连阿瑞都没找着，直到一只松鼠替我开了口——好吧，是我先叫的。"
+      },
+      "weight": 0.2,
+      "infoId": "0x0846",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "WILD_04",
+      "kind": "ambient",
+      "scene": "wilderness",
+      "index": 3,
+      "text": {
+        "en": "Light armor's best. Quiet when you run. Anything that looks like a cauldron can stay with someone else.",
+        "zh": "轻甲好，跑起来不响，长得像铁锅那件就留给别人穿吧。"
+      },
+      "weight": 0.15,
+      "infoId": "0x0847",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "WILD_05",
+      "kind": "ambient",
+      "scene": "wilderness",
+      "index": 4,
+      "text": {
+        "en": "I don't follow the Green Pact, but on a day like this, who'd cut down decent shade?",
+        "zh": "我不守绿色盟约，可天气这么好，谁舍得把树荫砍了？"
+      },
+      "weight": 0.1,
+      "infoId": "0x0848",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "TOWN_01",
+      "kind": "ambient",
+      "scene": "town",
+      "index": 0,
+      "text": {
+        "en": "In the forest you don't hear three rumors in a day. In town, three before you've crossed the street.",
+        "zh": "在林子里一天也听不到三桩闲话，城里走两步就有三桩。"
+      },
+      "weight": 0.3,
+      "infoId": "0x0849",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "TOWN_02",
+      "kind": "ambient",
+      "scene": "town",
+      "index": 1,
+      "text": {
+        "en": "I like it here. So many people, I can interrupt and nobody even notices.",
+        "zh": "我喜欢这儿，人多到我插句嘴都不见得有人发现。"
+      },
+      "weight": 0.25,
+      "infoId": "0x084A",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "TOWN_03",
+      "kind": "ambient",
+      "scene": "town",
+      "index": 2,
+      "text": {
+        "en": "Last time a dog shot out of an alley, I yelped louder than it did—nobody repeats that.",
+        "zh": "上回有条狗从巷口蹿出来，我叫得比它还响——可不准学。"
+      },
+      "weight": 0.2,
+      "infoId": "0x084B",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "TOWN_04",
+      "kind": "ambient",
+      "scene": "town",
+      "index": 3,
+      "text": {
+        "en": "I love the busiest streets. I could listen to people haggle for hours.",
+        "zh": "我就爱逛人最多的街，光听他们还价我就能听半天。"
+      },
+      "weight": 0.15,
+      "infoId": "0x084C",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "TOWN_05",
+      "kind": "ambient",
+      "scene": "town",
+      "index": 4,
+      "text": {
+        "en": "If we need a shortcut, let's take the main street. Not because of dogs. Obviously.",
+        "zh": "真要抄近路也别钻小巷，走大街多好，才不是因为狗。"
+      },
+      "weight": 0.1,
+      "infoId": "0x084D",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_01",
+      "kind": "ambient",
+      "scene": "night",
+      "index": 0,
+      "text": {
+        "en": "If you're not sleepy, talk with me a bit. Anything at all.",
+        "zh": "你如果还不困，就陪我说两句吧，讲什么都行。"
+      },
+      "weight": 0.3,
+      "infoId": "0x084E",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_02",
+      "kind": "ambient",
+      "scene": "night",
+      "index": 1,
+      "text": {
+        "en": "Back home someone would be calling me in by now. Funny—I used to hate that shout.",
+        "zh": "在老家这时候该有人喊我回去了，奇怪，我以前可烦那一嗓子。"
+      },
+      "weight": 0.25,
+      "infoId": "0x084F",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_03",
+      "kind": "ambient",
+      "scene": "night",
+      "index": 2,
+      "text": {
+        "en": "Just stay nearby. I know your step. ...No reason.",
+        "zh": "你在近处就行，你脚步声好认……我没别的意思。"
+      },
+      "weight": 0.2,
+      "infoId": "0x0850",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_04",
+      "kind": "ambient",
+      "scene": "night",
+      "index": 3,
+      "text": {
+        "en": "I complain Auri talks too much, but right now I'd give anything to hear 'About time you came back.'",
+        "zh": "白天嫌阿瑞话多，这会儿倒想听她说一句‘你怎么才回来’。"
+      },
+      "weight": 0.15,
+      "infoId": "0x0851",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_05",
+      "kind": "ambient",
+      "scene": "night",
+      "index": 4,
+      "text": {
+        "en": "Turns out I don't hate quiet. I hate quiet with nobody laughing for hours.",
+        "zh": "原来我不是讨厌安静，我是讨厌安静半天都没人笑。"
+      },
+      "weight": 0.1,
+      "infoId": "0x0852",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "FOLLOW_01",
+      "kind": "ambient",
+      "scene": "follow_travel",
+      "index": 0,
+      "text": {
+        "en": "I'm not afraid of losing you. I'm afraid you'll lose me.",
+        "zh": "我不是怕跟丢你，我是怕你跟丢我。"
+      },
+      "weight": 0.3,
+      "infoId": "0x0853",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "FOLLOW_02",
+      "kind": "ambient",
+      "scene": "follow_travel",
+      "index": 1,
+      "text": {
+        "en": "Knowing the way is one thing. Three days alone? I'd talk to a fencepost.",
+        "zh": "认路归认路，真让我一个人走上三天，我准会找个人搭话。"
+      },
+      "weight": 0.25,
+      "infoId": "0x0854",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "FOLLOW_03",
+      "kind": "ambient",
+      "scene": "follow_travel",
+      "index": 2,
+      "text": {
+        "en": "If you ever want a sword match, call me. I learned more than just drawing a bow.",
+        "zh": "哪天想比剑记得叫我，我学的可不只有拉弓。"
+      },
+      "weight": 0.2,
+      "infoId": "0x0855",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "FOLLOW_04",
+      "kind": "ambient",
+      "scene": "follow_travel",
+      "index": 3,
+      "text": {
+        "en": "Say the word when you're tired. I need an excuse to rest my own legs, too.",
+        "zh": "等会儿走累了就说，我也想给自己的腿找个歇脚的借口。"
+      },
+      "weight": 0.15,
+      "infoId": "0x0856",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "FOLLOW_05",
+      "kind": "ambient",
+      "scene": "follow_travel",
+      "index": 4,
+      "text": {
+        "en": "Detours are fine. Just don't take a shortcut that leaves me here alone.",
+        "zh": "绕路也行，只要不是为了抄近道把我一个人留这儿。"
+      },
+      "weight": 0.1,
+      "infoId": "0x0857",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "SNEAK_01",
+      "kind": "ambient",
+      "scene": "sneak",
+      "index": 0,
+      "text": {
+        "en": "I'm crouching fine. The ground's just uneven.",
+        "zh": "我蹲得挺稳，腿抖是地不平。"
+      },
+      "weight": 0.3,
+      "infoId": "0x0858",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "SNEAK_02",
+      "kind": "ambient",
+      "scene": "sneak",
+      "index": 1,
+      "text": {
+        "en": "Don't blame me—that twig was far too crisp.",
+        "zh": "踩响了也不赖我，谁让树枝那么脆。"
+      },
+      "weight": 0.25,
+      "infoId": "0x0859",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "SNEAK_03",
+      "kind": "ambient",
+      "scene": "sneak",
+      "index": 2,
+      "text": {
+        "en": "I'm not scared of things in the grass. I just like walking behind you.",
+        "zh": "我才不怕草里蹦东西，我就是想走你后头。"
+      },
+      "weight": 0.2,
+      "infoId": "0x085A",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "SNEAK_04",
+      "kind": "ambient",
+      "scene": "sneak",
+      "index": 3,
+      "text": {
+        "en": "I'm not using you as cover. I'm studying how you move.",
+        "zh": "我不是拿你当掩护，我是在学你怎么走。"
+      },
+      "weight": 0.15,
+      "infoId": "0x085B",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "SNEAK_05",
+      "kind": "ambient",
+      "scene": "sneak",
+      "index": 4,
+      "text": {
+        "en": "Auri can crouch in silence for hours. I'm simply not competing with that.",
+        "zh": "阿瑞能一声不吭蹲半天，我是不想跟她比。"
+      },
+      "weight": 0.1,
+      "infoId": "0x085C",
+      "conditions": [
+        {
+          "func": "GetGlobalValue",
+          "form": "PSY_v02_AmbientLine",
+          "op": "==",
+          "value": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "人工试听后填写；每个 id 对应候选 take 编号。",
+  "_candidates": "voice-work/candidates/<ID>/take_N.wav",
+  "_selection": {
+    "INTRO_01": 1,
+    "INTRO_02": 1,
+    "INTRO_03": 1
+  }
+}

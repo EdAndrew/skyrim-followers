@@ -32,7 +32,14 @@ out/
 .venv*/
 voice-poc/audio/
 voice-poc/auditions/
+voice-poc/auditions-full/
+voice-work/
 *.wav
+*.fuz
+*.xwm
+*.lip
+*.pex
+dialogue/v0.2/selected_takes.json
 
 # Editor / OS
 .idea/

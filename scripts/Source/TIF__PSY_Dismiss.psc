@@ -3,6 +3,7 @@ Scriptname TIF__PSY_Dismiss Extends TopicInfo Hidden
 Quest Property pDialogueFollower Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
+    Debug.Trace("PSYDBG dismiss begin")
     ; NFF overrides DialogueFollowerScript. Use the loaded version so both
     ; vanilla and framework-managed recruitment are dismissed correctly.
     (pDialogueFollower as DialogueFollowerScript).DismissFollower(0, 0)
@@ -14,4 +15,5 @@ Function Fragment_0(ObjectReference akSpeakerRef)
     if followerStateVar
         followerStateVar.SetValueInt(0)
     endif
+    Debug.Trace("PSYDBG dismiss done")
 EndFunction

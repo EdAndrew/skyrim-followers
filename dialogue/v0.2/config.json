@@ -48,6 +48,11 @@
       "id": "0x80B",
       "type": "float",
       "value": 15.0
+    },
+    "PSY_v02_FollowerState": {
+      "id": "0x80E",
+      "type": "short",
+      "value": 0
     }
   },
   "quest": {
@@ -107,9 +112,15 @@
         "zh": "带路吧。"
       },
       "condition": {
-        "func": "none"
+        "func": "GetGlobalValue",
+        "form": "PSY_v02_FollowerState",
+        "value": 0
       },
-      "property": "pDialogueFollower"
+      "property": "pDialogueFollower",
+      "branch": {
+        "edid": "PSY_v02_FollowMeBranch",
+        "id": "0x912"
+      }
     },
     {
       "edid": "PSY_v02_WaitHere",
@@ -125,9 +136,15 @@
         "zh": "我就待在这儿。"
       },
       "condition": {
-        "func": "none"
+        "func": "GetGlobalValue",
+        "form": "PSY_v02_FollowerState",
+        "value": 1
       },
-      "property": "DialogueFollower"
+      "property": "DialogueFollower",
+      "branch": {
+        "edid": "PSY_v02_WaitHereBranch",
+        "id": "0x913"
+      }
     },
     {
       "edid": "PSY_v02_LeadWay",
@@ -143,9 +160,15 @@
         "zh": "我跟在你后面。"
       },
       "condition": {
-        "func": "none"
+        "func": "GetGlobalValue",
+        "form": "PSY_v02_FollowerState",
+        "value": 1
       },
-      "property": "DialogueFollower"
+      "property": "DialogueFollower",
+      "branch": {
+        "edid": "PSY_v02_LeadWayBranch",
+        "id": "0x914"
+      }
     },
     {
       "edid": "PSY_v02_Dismiss",
@@ -161,9 +184,15 @@
         "zh": "如你所愿。"
       },
       "condition": {
-        "func": "none"
+        "func": "GetGlobalValue",
+        "form": "PSY_v02_FollowerState",
+        "value": 1
       },
-      "property": "pDialogueFollower"
+      "property": "pDialogueFollower",
+      "branch": {
+        "edid": "PSY_v02_DismissBranch",
+        "id": "0x915"
+      }
     }
   ],
   "sceneTopics": {

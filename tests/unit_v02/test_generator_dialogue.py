@@ -27,11 +27,11 @@ class GeneratorDialogueTests(unittest.TestCase):
         cls._tmp.cleanup()
 
     def test_record_counts(self):
-        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 5)
+        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 6)
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 20)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 56)
-        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 2)
+        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 5)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 1)
 
     def test_seq_generated(self):
@@ -110,12 +110,13 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertIn(script, vmad, hex(local))
             conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
             self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803 for c in conds), hex(local))
-            self.assertFalse(any(c["func"] == 453 for c in conds), hex(local))
+            self.assertTrue(any(c["func"] == 74 and c["param1"] == 0x0700080E for c in conds), hex(local))
         vmad = b"".join(self.infos[0x870]["subs"].get("VMAD", []))
         self.assertIn(b"pDialogueFollower", vmad)
         vmad = b"".join(self.infos[0x873]["subs"].get("VMAD", []))
-        self.assertIn(b"DismissedFollowerFaction", vmad)
-        self.assertIn((0x0005C84C).to_bytes(4, "little"), vmad)
+        self.assertIn(b"pDialogueFollower", vmad)
+        self.assertEqual([ctda(v)["value"] for v in self.infos[0x870]["subs"]["CTDA"] if ctda(v)["func"] == 74], [0.0])
+        self.assertEqual([ctda(v)["value"] for v in self.infos[0x873]["subs"]["CTDA"] if ctda(v)["func"] == 74], [1.0])
         topics = {zstr(r["subs"]["EDID"][0]) for r in records_by_sig(self.records, "DIAL")}
         self.assertTrue({"PSY_v02_FollowMe", "PSY_v02_WaitHere",
                          "PSY_v02_LeadWay", "PSY_v02_Dismiss"} <= topics)

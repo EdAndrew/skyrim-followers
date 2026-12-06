@@ -1,14 +1,17 @@
 Scriptname TIF__PSY_Dismiss Extends TopicInfo Hidden
 
-Faction Property DismissedFollowerFaction Auto
-Faction Property CurrentFollowerFaction Auto
+Quest Property pDialogueFollower Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
+    ; NFF overrides DialogueFollowerScript. Use the loaded version so both
+    ; vanilla and framework-managed recruitment are dismissed correctly.
+    (pDialogueFollower as DialogueFollowerScript).DismissFollower(0, 0)
     Actor follower = akSpeakerRef as Actor
-    if follower && !follower.IsInFaction(DismissedFollowerFaction)
-        follower.SetPlayerTeammate(false)
-        follower.AddToFaction(DismissedFollowerFaction)
-        follower.RemoveFromFaction(CurrentFollowerFaction)
+    if follower
         follower.SetAV("WaitingForPlayer", 0.0)
+    endif
+    GlobalVariable followerStateVar = Game.GetFormFromFile(0x0700080E, "PSY_Posy.esp") as GlobalVariable
+    if followerStateVar
+        followerStateVar.SetValueInt(0)
     endif
 EndFunction

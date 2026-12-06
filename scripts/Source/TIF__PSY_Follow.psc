@@ -5,4 +5,8 @@ Quest Property pDialogueFollower Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
     (pDialogueFollower as DialogueFollowerScript).SetFollower(akSpeakerRef)
+    GlobalVariable followerStateVar = Game.GetFormFromFile(0x0700080E, "PSY_Posy.esp") as GlobalVariable
+    if followerStateVar
+        followerStateVar.SetValueInt(1)
+    endif
 EndFunction

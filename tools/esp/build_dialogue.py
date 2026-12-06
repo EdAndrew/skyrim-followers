@@ -150,23 +150,20 @@ def merge_spec(spec, config, lines):
     # Restore vanilla follower commands with custom VoiceType. Each menu entry
     # is a custom topic scoped to Posy and reuses a CK-made vanilla TIF fragment
     # so DialogueFollowerScript still handles recruit/wait/follow/dismiss.
-    follower_branch = {"edid": "PSY_v02_FollowerBranch", "id": "0x912"}
     for opt in config.get("followerOptions", []):
         props = []
         if opt["script"] == "TIF__PSY_Follow":
             props.append({"name": "pDialogueFollower", "form": "Skyrim.esm|0x000750BA"})
         elif opt["script"] == "TIF__PSY_Dismiss":
-            props.append({"name": "DismissedFollowerFaction", "form": "Skyrim.esm|0x0005C84C"})
-            props.append({"name": "CurrentFollowerFaction", "form": "Skyrim.esm|0x0005C84E"})
+            props.append({"name": "pDialogueFollower", "form": "Skyrim.esm|0x000750BA"})
         row = {
             "key": opt["edid"], "id": opt["infoId"], "text": opt["text"],
             "scriptName": opt["script"], "scriptProperties": props,
             "conditions": [
                 {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
-                # Follower commands are intentionally available whenever the
-                # speaker is Posy. NFF/Warband use different follower-state
-                # factions, so a vanilla state condition hides these options.
-                # The fragments themselves are safe no-ops when not following.
+                # Our own follower-state GLOB avoids NFF/Warband faction quirks.
+                {"func": opt["condition"]["func"], "form": opt["condition"]["form"],
+                 "op": "==", "value": opt["condition"]["value"]},
             ],
         }
         topic = {
@@ -174,10 +171,7 @@ def merge_spec(spec, config, lines):
             "quest": qname, "prompt": opt["prompt"], "priority": 50,
             "responses": [row],
         }
-        if opt["edid"] == "PSY_v02_FollowMe":
-            topic["branch"] = follower_branch
-        else:
-            topic["branchRef"] = follower_branch["edid"]
+        topic["branch"] = opt["branch"]
         spec["topics"].append(topic)
 
     # Ambient idle topics: one per scene, five INFOs gated on AmbientLine

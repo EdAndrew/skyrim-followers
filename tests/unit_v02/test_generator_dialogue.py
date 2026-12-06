@@ -1,0 +1,85 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests.unit_v02.support import (
+    build_v02, ctda, dial_edids, info_by_local, load_json,
+    parse_plugin, records_by_sig, u32, zstr,
+)
+
+GLOB_FUNC = 74
+OPS = {"==": 0, "!=": 1}
+
+
+class GeneratorDialogueTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.tmp = Path(cls._tmp.name)
+        cls.esp = build_v02(cls.tmp)
+        cls.records = parse_plugin(cls.esp)
+        cls.infos = info_by_local(cls.records)
+        cls.edids = dial_edids(cls.records)
+        cls.vmap = load_json("dialogue/v0.2/voice_files.json")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_record_counts(self):
+        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 5)
+        self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
+        self.assertEqual(len(records_by_sig(self.records, "DIAL")), 13)
+        self.assertEqual(len(records_by_sig(self.records, "INFO")), 52)
+        self.assertEqual(len(records_by_sig(self.records, "VTYP")), 0)
+
+    def test_seq_generated(self):
+        seq = self.tmp / "main/SEQ/PSY_Posy.seq"
+        self.assertTrue(seq.is_file())
+        self.assertEqual(len(seq.read_bytes()), 4)
+
+    def test_info_formids_and_voice_map(self):
+        line_ids = {l["id"] for l in load_json("dialogue/v0.2/lines.json")["lines"]}
+        self.assertEqual(set(self.vmap), line_ids)
+        self.assertEqual(len({v["fuz"] for v in self.vmap.values()}), 52)
+        for line_id, meta in self.vmap.items():
+            local = int(meta["infoId"], 16) & 0xFFFFFF
+            self.assertIn(local, self.infos, line_id)
+            parent_edid = self.edids.get(self.infos[local]["parent"])
+            self.assertEqual(parent_edid, meta["topic"], line_id)
+            self.assertRegex(meta["fuz"], r"^PSY_v02_[A-Za-z0-9_]+__[0-9A-F]{8}_1\.fuz$")
+
+    def test_intro_chain_and_voice_names(self):
+        for i in range(1, 4):
+            current = self.infos[0x820 + i - 1]
+            nxt = self.infos[0x820 + i]
+            self.assertEqual(u32(current["subs"]["TCLT"][0]), nxt["formid"])
+            self.assertIn("invisibleContinue", self._flags(current))
+        self.assertNotIn("TCLT", self.infos[0x823]["subs"])
+
+    def test_ambient_info_conditions(self):
+        lines = load_json("dialogue/v0.2/lines.json")["lines"]
+        ambient = [l for l in lines if l["kind"] == "ambient"]
+        self.assertEqual(len(ambient), 45)
+        for line in ambient:
+            local = int(line["infoId"], 16) & 0xFFFFFF
+            conds = [ctda(v) for v in self.infos[local]["subs"].get("CTDA", [])]
+            self.assertTrue(conds, line["id"])
+            self.assertTrue(any(c["func"] == GLOB_FUNC and c["param1"] == 0x07000809
+                                for c in conds), line["id"])
+
+    def test_fragment_vmad(self):
+        for local, script in ((0x824, "TIF__INTRO_ACCEPT"), (0x825, "TIF__INTRO_DECLINE")):
+            vmad = b"".join(self.infos[local]["subs"].get("VMAD", []))
+            self.assertIn(script.encode(), vmad)
+            self.assertIn(b"PSY_v02_IntroState", vmad)
+            self.assertIn(b"Fragment_0", vmad)
+
+    def _flags(self, record):
+        raw = record["subs"].get("ENAM", [b"\0\0\0\0"])[0]
+        value = u32(raw)
+        return {name for name, bit in (("invisibleContinue", 0x40),) if value & bit}
+
+
+if __name__ == "__main__":
+    unittest.main()

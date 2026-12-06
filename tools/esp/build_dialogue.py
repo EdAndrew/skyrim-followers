@@ -28,9 +28,8 @@ def merge_spec(spec, config, lines):
 
     q = config["quest"]
     qname = q["edid"]
-    own = f"0x{int(q['id'], 16):08X}"
     def ownref(local):
-        return f"0x{int(own,16):08X}" if False else f"0x{(int(q['id'],16) & 0xFF000000) | int(local,16):08X}"
+        return f"0x{(int(q['id'], 16) & 0xFF000000) | int(local, 16):08X}"
 
     topic_values = [config["sceneTopics"][s]["id"] for s in
                     ["combat_start", "combat_victory", "sneak", "tavern", "campfire",
@@ -59,7 +58,7 @@ def merge_spec(spec, config, lines):
     ambient = [l for l in lines if l["kind"] == "ambient"]
     intro = {l["id"]: l for l in lines if l["kind"] != "ambient"}
 
-    def response(line, key=None, extra_conditions=None, topic_edid=None):
+    def response(line, key=None, extra_conditions=None, topic_edid=None, topic_conditions=None):
         r = {"key": key or line["id"], "id": line["infoId"], "text": line["text"]}
         if line.get("voice", {}).get("file"):
             r["voiceFile"] = line["voice"]["file"]
@@ -74,35 +73,43 @@ def merge_spec(spec, config, lines):
                 {"name": a["global"], "form": ownref(config["globals"][a["global"]]["id"])}
                 for a in line["actions"] if a.get("type") == "SetGlobal"
             ]
-        conds = list(line.get("conditions", []))
+        # build_esp.py writes CTDA from INFO conditions; DIAL-level conditions
+        # are metadata only. Merge topic conditions into every response so the
+        # game actually enforces the IntroState gate.
+        conds = list(topic_conditions or [])
+        conds += list(line.get("conditions", []))
         if extra_conditions:
             conds += extra_conditions
         if conds:
             r["conditions"] = conds
         return r
 
+    not_allowed = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "!=", "value": 1}]
+    declined = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 2}]
+
     # Intro hello: state != 1, first four INFOs chained
     spec["topics"].append({
         "edid": "PSY_v02_IntroHello", "id": config["topics"]["PSY_v02_IntroHello"]["id"],
         "kind": "hello", "quest": qname, "priority": 95,
-        "conditions": [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "!=", "value": 1}],
-        "responses": [response(intro[f"INTRO_0{i}"], topic_edid="PSY_v02_IntroHello") for i in range(1, 5)],
+        "conditions": not_allowed,
+        "responses": [response(intro[f"INTRO_0{i}"], topic_edid="PSY_v02_IntroHello",
+                               topic_conditions=not_allowed) for i in range(1, 5)],
     })
     # Reask hello: state == 2
     spec["topics"].append({
         "edid": "PSY_v02_IntroReask", "id": config["topics"]["PSY_v02_IntroReask"]["id"],
         "kind": "hello", "quest": qname, "priority": 94,
-        "conditions": [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 2}],
-        "responses": [response(intro["INTRO_REASK"])],
+        "conditions": declined,
+        "responses": [response(intro["INTRO_REASK"], topic_conditions=declined)],
     })
-    # Player choice topics
+    # Player choice topics: also hide once the player has allowed.
     for lid, edid, tid in (("INTRO_ACCEPT", "PSY_v02_IntroYes", "0x811"),
                            ("INTRO_DECLINE", "PSY_v02_IntroNo", "0x812")):
         spec["topics"].append({
             "edid": edid, "id": config["topics"][edid]["id"], "kind": "custom",
             "quest": qname, "prompt": intro[lid]["prompt"], "priority": 50,
             "branch": {"edid": edid + "Branch", "id": hex(int(tid, 16) + 0x100)},
-            "responses": [response(intro[lid])],
+            "responses": [response(intro[lid], topic_conditions=not_allowed)],
         })
 
     # Ambient idle topics: one per scene, five INFOs gated on AmbientLine

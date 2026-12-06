@@ -42,12 +42,12 @@
     "PSY_v02_NoTriggerPermille": {
       "id": "0x80A",
       "type": "short",
-      "value": 800
+      "value": 0
     },
     "PSY_v02_CooldownSeconds": {
       "id": "0x80B",
       "type": "float",
-      "value": 75.0
+      "value": 15.0
     }
   },
   "quest": {
@@ -107,8 +107,7 @@
         "zh": "带路吧。"
       },
       "condition": {
-        "func": "GetPlayerTeammate",
-        "value": 0
+        "func": "none"
       },
       "property": "pDialogueFollower"
     },
@@ -126,8 +125,7 @@
         "zh": "我就待在这儿。"
       },
       "condition": {
-        "func": "GetPlayerTeammate",
-        "value": 1
+        "func": "none"
       },
       "property": "DialogueFollower"
     },
@@ -145,8 +143,7 @@
         "zh": "我跟在你后面。"
       },
       "condition": {
-        "func": "GetPlayerTeammate",
-        "value": 1
+        "func": "none"
       },
       "property": "DialogueFollower"
     },
@@ -164,8 +161,7 @@
         "zh": "如你所愿。"
       },
       "condition": {
-        "func": "GetPlayerTeammate",
-        "value": 1
+        "func": "none"
       },
       "property": "pDialogueFollower"
     }

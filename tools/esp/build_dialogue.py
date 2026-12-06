@@ -27,7 +27,12 @@ def merge_spec(spec, config, lines):
         spec["voiceTypes"].append(config["voiceType"])
 
     for edid, g in config["globals"].items():
-        spec["globals"].append({"edid": edid, "id": g["id"], "type": g["type"], "value": g["value"]})
+        value = g["value"]
+        if edid == "PSY_v02_NoTriggerPermille":
+            value = config["ambient"]["noTriggerPermille"]
+        elif edid == "PSY_v02_CooldownSeconds":
+            value = config["ambient"]["cooldownSeconds"]
+        spec["globals"].append({"edid": edid, "id": g["id"], "type": g["type"], "value": value})
 
     q = config["quest"]
     qname = q["edid"]
@@ -158,8 +163,10 @@ def merge_spec(spec, config, lines):
             "scriptName": opt["script"], "scriptProperties": props,
             "conditions": [
                 {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
-                {"func": opt["condition"]["func"], "op": "==",
-                 "value": opt["condition"]["value"]},
+                # Follower commands are intentionally available whenever the
+                # speaker is Posy. NFF/Warband use different follower-state
+                # factions, so a vanilla state condition hides these options.
+                # The fragments themselves are safe no-ops when not following.
             ],
         }
         topic = {

@@ -30,16 +30,46 @@ Actor Property Posy Auto
 bool wasInCombat = false
 
 Event OnInit()
-    RegisterForSingleUpdate(5.0)
+    RebindRuntimeForms()
+    RegisterForSingleUpdate(1.0)
 EndEvent
 
+Function RebindRuntimeForms()
+    ; Existing saves keep old VMAD property values. Re-resolve every runtime
+    ; object from the plugin itself so data-only edits take effect after reload.
+    Posy = Game.GetFormFromFile(0x07000806, "PSY_Posy.esp") as Actor
+    PSY_v02_AmbientScene = Game.GetFormFromFile(0x07000808, "PSY_Posy.esp") as GlobalVariable
+    PSY_v02_AmbientLine = Game.GetFormFromFile(0x07000809, "PSY_Posy.esp") as GlobalVariable
+    PSY_v02_NoTriggerPermille = Game.GetFormFromFile(0x0700080A, "PSY_Posy.esp") as GlobalVariable
+    PSY_v02_CooldownSeconds = Game.GetFormFromFile(0x0700080B, "PSY_Posy.esp") as GlobalVariable
+    PSY_v02_Topic_combat_start = Game.GetFormFromFile(0x07000815, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_combat_victory = Game.GetFormFromFile(0x07000816, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_sneak = Game.GetFormFromFile(0x0700081C, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_tavern = Game.GetFormFromFile(0x07000814, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_campfire = Game.GetFormFromFile(0x07000817, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_wilderness = Game.GetFormFromFile(0x07000818, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_town = Game.GetFormFromFile(0x07000819, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_night = Game.GetFormFromFile(0x0700081A, "PSY_Posy.esp") as Topic
+    PSY_v02_Topic_follow_travel = Game.GetFormFromFile(0x0700081B, "PSY_Posy.esp") as Topic
+
+    ; Saves persist global values, so data-only edits are not enough. Force
+    ; the test/acceptance settings on every update.
+    if PSY_v02_NoTriggerPermille
+        PSY_v02_NoTriggerPermille.SetValueInt(0)
+    endif
+    if PSY_v02_CooldownSeconds
+        PSY_v02_CooldownSeconds.SetValue(15.0)
+    endif
+EndFunction
+
 Event OnUpdate()
+    RebindRuntimeForms()
     if !Posy || Posy.IsDead()
         RegisterForSingleUpdate(10.0)
         return
     endif
     if Utility.IsInMenuMode() || Posy.IsInDialogueWithPlayer() || Game.GetPlayer().IsInDialogueWithPlayer()
-        RegisterForSingleUpdate(5.0)
+        RegisterForSingleUpdate(1.0)
         return
     endif
 
@@ -55,7 +85,7 @@ Event OnUpdate()
         endif
     endif
     wasInCombat = inCombat
-    RegisterForSingleUpdate(PSY_v02_CooldownSeconds.GetValue())
+    RegisterForSingleUpdate(1.0)
 EndEvent
 
 int Function DetectScene()

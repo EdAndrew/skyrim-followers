@@ -110,7 +110,7 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertIn(script, vmad, hex(local))
             conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
             self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803 for c in conds), hex(local))
-            self.assertTrue(any(c["func"] == 453 for c in conds), hex(local))
+            self.assertFalse(any(c["func"] == 453 for c in conds), hex(local))
         vmad = b"".join(self.infos[0x870]["subs"].get("VMAD", []))
         self.assertIn(b"pDialogueFollower", vmad)
         vmad = b"".join(self.infos[0x873]["subs"].get("VMAD", []))

@@ -42,5 +42,19 @@ class ProbabilityConfigTests(unittest.TestCase):
         self.assertTrue(all("weight" not in l for l in intro))
 
 
+    def test_script_constants_match_config(self):
+        """M-2/M-3: weighted thresholds and migration constants stay in sync."""
+        from pathlib import Path
+        import re
+        script = Path("scripts/Source/PSY_v02_DialogueQuestScript.psc").read_text(encoding="utf-8")
+        weights = self.cfg["ambient"]["defaultWeights"]
+        cumulative = [round(sum(weights[:i + 1]) * 1000) for i in range(4)]
+        thresholds = [int(x) for x in re.findall(r"elseif pick < (\d+)", script)]
+        thresholds.insert(0, int(re.search(r"if pick < (\d+)", script).group(1)))
+        self.assertEqual(thresholds, cumulative)
+        self.assertIn(f'SetValueInt({self.cfg["ambient"]["noTriggerPermille"]})', script)
+        self.assertIn(f'SetValue({float(self.cfg["ambient"]["cooldownSeconds"]):.1f})', script)
+
 if __name__ == "__main__":
     unittest.main()
+

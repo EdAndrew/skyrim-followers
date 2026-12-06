@@ -49,8 +49,13 @@
       "type": "float",
       "value": 75.0
     },
-    "PSY_v02_FollowerState": {
-      "id": "0x80E",
+    "PSY_v02_ConfigVersion": {
+      "id": "0x80F",
+      "type": "short",
+      "value": 0
+    },
+    "PSY_v02_Debug": {
+      "id": "0x8A0",
       "type": "short",
       "value": 0
     }
@@ -60,14 +65,6 @@
     "id": "0x80C"
   },
   "topics": {
-    "PSY_v02_IntroHello": {
-      "id": "0x810",
-      "kind": "custom",
-      "prompt": {
-        "en": "Ask Posy about herself",
-        "zh": "问问珀西的来历"
-      }
-    },
     "PSY_v02_IntroYes": {
       "id": "0x811",
       "kind": "custom"
@@ -95,6 +92,14 @@
     "PSY_v02_Intro04": {
       "id": "0x81F",
       "kind": "custom"
+    },
+    "PSY_v02_IntroAsk": {
+      "id": "0x810",
+      "kind": "custom",
+      "prompt": {
+        "en": "Ask Posy about herself",
+        "zh": "问问珀西的来历"
+      }
     }
   },
   "followerOptions": [
@@ -111,7 +116,6 @@
         "en": "Lead the way.",
         "zh": "带路吧。"
       },
-      "property": "pDialogueFollower",
       "branch": {
         "edid": "PSY_v02_FollowMeBranch",
         "id": "0x912"
@@ -137,7 +141,6 @@
         "en": "I'll stay put.",
         "zh": "我就待在这儿。"
       },
-      "property": "DialogueFollower",
       "branch": {
         "edid": "PSY_v02_WaitHereBranch",
         "id": "0x913"
@@ -150,7 +153,7 @@
         },
         {
           "func": "GetActorValue",
-          "param": 95,
+          "param": "WaitingForPlayer",
           "op": "==",
           "value": 0
         }
@@ -169,7 +172,6 @@
         "en": "Right behind you.",
         "zh": "我跟在你后面。"
       },
-      "property": "DialogueFollower",
       "branch": {
         "edid": "PSY_v02_LeadWayBranch",
         "id": "0x914"
@@ -182,7 +184,7 @@
         },
         {
           "func": "GetActorValue",
-          "param": 95,
+          "param": "WaitingForPlayer",
           "op": "!=",
           "value": 0
         }
@@ -201,7 +203,6 @@
         "en": "As you wish.",
         "zh": "如你所愿。"
       },
-      "property": "pDialogueFollower",
       "branch": {
         "edid": "PSY_v02_DismissBranch",
         "id": "0x915"

@@ -1,20 +1,22 @@
 Scriptname PSY_v02_DialogueQuestScript extends Quest
 
-; v0.2 ambient dialogue controller. Data-only state lives in GLOB records so
-; conditions and this script share one source of truth.
+; v0.2 ambient dialogue controller.
 ; Scene ids: 0 combat_start, 1 combat_victory, 2 sneak, 3 tavern, 4 campfire,
 ; 5 wilderness, 6 town, 7 night, 8 follow_travel.
+; Config JSON is the source of truth for GLOB defaults. This script reads GLOBs
+; at runtime; MigrateConfig() only repairs saves made before config versioning.
 
 GlobalVariable Property PSY_v02_AmbientScene Auto
 GlobalVariable Property PSY_v02_AmbientLine Auto
 GlobalVariable Property PSY_v02_NoTriggerPermille Auto
 GlobalVariable Property PSY_v02_CooldownSeconds Auto
+GlobalVariable Property PSY_v02_ConfigVersion Auto
 GlobalVariable Property GameHour Auto
 
 Keyword Property LocTypeInn Auto
 Keyword Property LocTypeCity Auto
 Keyword Property LocTypeTown Auto
-Keyword Property LocTypeDungeon Auto
+Keyword[] Property CampKeywords Auto
 
 Topic Property PSY_v02_Topic_combat_start Auto
 Topic Property PSY_v02_Topic_combat_victory Auto
@@ -28,22 +30,29 @@ Topic Property PSY_v02_Topic_follow_travel Auto
 
 Actor Property Posy Auto
 bool wasInCombat = false
+float lastAttemptTime = -100000.0
+
+Function PSYLog(string asText)
+    PSY_v02_DebugLog.Log(asText)
+EndFunction
 
 Event OnInit()
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG OnInit")
+    PSYLog("PSYDBG OnInit")
     RebindRuntimeForms()
-    RegisterForSingleUpdate(1.0)
+    MigrateConfig()
+    RegisterForSingleUpdate(2.0)
 EndEvent
 
 Function RebindRuntimeForms()
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG rebind begin")
-    ; Existing saves keep old VMAD property values. Re-resolve every runtime
-    ; object from the plugin itself so data-only edits take effect after reload.
+    PSYLog("PSYDBG rebind begin")
+    ; Existing saves keep old VMAD property values. Resolve once at init and
+    ; on recovery; ESPFE uses only the lower 12 bits with GetFormFromFile.
     Posy = Game.GetFormFromFile(0x00000806, "PSY_Posy.esp") as Actor
     PSY_v02_AmbientScene = Game.GetFormFromFile(0x00000808, "PSY_Posy.esp") as GlobalVariable
     PSY_v02_AmbientLine = Game.GetFormFromFile(0x00000809, "PSY_Posy.esp") as GlobalVariable
     PSY_v02_NoTriggerPermille = Game.GetFormFromFile(0x0000080A, "PSY_Posy.esp") as GlobalVariable
     PSY_v02_CooldownSeconds = Game.GetFormFromFile(0x0000080B, "PSY_Posy.esp") as GlobalVariable
+    PSY_v02_ConfigVersion = Game.GetFormFromFile(0x0000080F, "PSY_Posy.esp") as GlobalVariable
     PSY_v02_Topic_combat_start = Game.GetFormFromFile(0x00000815, "PSY_Posy.esp") as Topic
     PSY_v02_Topic_combat_victory = Game.GetFormFromFile(0x00000816, "PSY_Posy.esp") as Topic
     PSY_v02_Topic_sneak = Game.GetFormFromFile(0x0000081C, "PSY_Posy.esp") as Topic
@@ -53,47 +62,55 @@ Function RebindRuntimeForms()
     PSY_v02_Topic_town = Game.GetFormFromFile(0x00000819, "PSY_Posy.esp") as Topic
     PSY_v02_Topic_night = Game.GetFormFromFile(0x0000081A, "PSY_Posy.esp") as Topic
     PSY_v02_Topic_follow_travel = Game.GetFormFromFile(0x0000081B, "PSY_Posy.esp") as Topic
+    PSYLog("PSYDBG rebind done Posy=" + Posy + " topics=" + PSY_v02_Topic_town)
+EndFunction
 
-    ; Saves persist global values, so data-only edits are not enough. Restore
-    ; the default 20% trigger / 75s cooldown on every update.
-    if PSY_v02_NoTriggerPermille
+Function MigrateConfig()
+    ; Version 1 = default 20% trigger / 75s cooldown. Kept in sync with
+    ; dialogue/v0.2/config.json by tests/unit_v02/test_probability_ranges.py.
+    if PSY_v02_ConfigVersion && PSY_v02_ConfigVersion.GetValueInt() < 1
         PSY_v02_NoTriggerPermille.SetValueInt(800)
-    endif
-    if PSY_v02_CooldownSeconds
         PSY_v02_CooldownSeconds.SetValue(75.0)
+        PSY_v02_ConfigVersion.SetValueInt(1)
+        PSYLog("PSYDBG config migrated to v1")
     endif
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG rebind done Posy=" + Posy + " topics=" + PSY_v02_Topic_town)
 EndFunction
 
 Event OnUpdate()
-    RebindRuntimeForms()
-    if !Posy || Posy.IsDead()
-        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update no Posy")
-        RegisterForSingleUpdate(10.0)
+    ; Renew first: an error later in this event must never kill the chain.
+    RegisterForSingleUpdate(2.0)
+    if !Posy || !PSY_v02_NoTriggerPermille || !PSY_v02_CooldownSeconds
+        RebindRuntimeForms()
+        MigrateConfig()
+    endif
+    if !Posy || Posy.IsDead() || !Posy.Is3DLoaded() || !Posy.IsPlayerTeammate()
+        PSYLog("PSYDBG update skip actor")
         return
     endif
-    if Utility.IsInMenuMode() || Posy.IsInDialogueWithPlayer() || Game.GetPlayer().IsInDialogueWithPlayer()
-        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update menu/dialogue")
-        RegisterForSingleUpdate(1.0)
+    Actor player = Game.GetPlayer()
+    if player.GetDistance(Posy) > 3000.0
+        PSYLog("PSYDBG update skip distance")
+        return
+    endif
+    if Utility.IsInMenuMode() || Posy.IsInDialogueWithPlayer() || player.IsInDialogueWithPlayer()
+        PSYLog("PSYDBG update menu/dialogue")
         return
     endif
 
     bool inCombat = Posy.IsInCombat()
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG update combat=" + inCombat + " was=" + wasInCombat)
+    PSYLog("PSYDBG update combat=" + inCombat + " was=" + wasInCombat)
     if inCombat && !wasInCombat
-        TrySay(0, false)
+        TrySay(0)
     elseif !inCombat && wasInCombat
-        TrySay(1, false)
-    else
+        TrySay(1)
+    elseif !inCombat
         int iScene = DetectScene()
-        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG scene=" + iScene)
+        PSYLog("PSYDBG scene=" + iScene)
         if iScene >= 0
-            TrySay(iScene, false)
+            TrySay(iScene)
         endif
     endif
     wasInCombat = inCombat
-    ; Default mode: 20% trigger probability and 75s cooldown.
-    RegisterForSingleUpdate(PSY_v02_CooldownSeconds.GetValue())
 EndEvent
 
 int Function DetectScene()
@@ -105,41 +122,74 @@ int Function DetectScene()
     if loc && loc.HasKeyword(LocTypeInn)
         return 3
     endif
-    if GameHour.GetValueInt() >= 22 || GameHour.GetValueInt() < 5
-        return 7
-    endif
+    int i = 0
+    while loc && i < CampKeywords.Length
+        if loc.HasKeyword(CampKeywords[i])
+            return 4
+        endif
+        i += 1
+    endwhile
     if loc && (loc.HasKeyword(LocTypeCity) || loc.HasKeyword(LocTypeTown))
         return 6
+    endif
+    float hour = GameHour.GetValue()
+    if hour >= 22.0 || hour < 5.0
+        return 7
+    endif
+    if Posy.IsPlayerTeammate() && !player.IsInInterior() && Posy.GetActorValue("WaitingForPlayer") == 0.0
+        return 8
     endif
     if !player.IsInInterior()
         return 5
     endif
-    if loc && loc.HasKeyword(LocTypeDungeon)
-        return 4
-    endif
-    if Posy.IsPlayerTeammate()
-        return 8
-    endif
     return -1
 EndFunction
 
-Function TrySay(int aiScene, bool abForce)
-    int roll = Utility.RandomInt(0, 999)
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG trigger roll=" + roll + " noTrigger=" + PSY_v02_NoTriggerPermille.GetValueInt())
-    if !abForce && roll < PSY_v02_NoTriggerPermille.GetValueInt()
-        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say skipped by roll")
+Function TrySay(int aiScene)
+    float now = Utility.GetCurrentRealTime()
+    ; GetCurrentRealTime resets on game restart; a persisted lastAttemptTime
+    ; from an earlier session would otherwise suppress attempts forever.
+    if now < lastAttemptTime
+        lastAttemptTime = -100000.0
+    endif
+    if now - lastAttemptTime < PSY_v02_CooldownSeconds.GetValue()
+        PSYLog("PSYDBG cooldown active")
         return
     endif
-    int line = Utility.RandomInt(0, 4)
+    ; Cooldown gates attempts, not only successful speeches: otherwise a 2s
+    ; poll with 20% roll would almost always speak within a few polls.
+    lastAttemptTime = now
+    int roll = Utility.RandomInt(0, 999)
+    PSYLog("PSYDBG trigger roll=" + roll + " noTrigger=" + PSY_v02_NoTriggerPermille.GetValueInt())
+    if roll < PSY_v02_NoTriggerPermille.GetValueInt()
+        PSYLog("PSYDBG say skipped by roll")
+        return
+    endif
+    int line = WeightedLine()
     PSY_v02_AmbientScene.SetValueInt(aiScene)
     PSY_v02_AmbientLine.SetValueInt(line)
     Topic t = TopicForScene(aiScene)
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say scene=" + aiScene + " line=" + line + " topic=" + t)
+    PSYLog("PSYDBG say scene=" + aiScene + " line=" + line + " topic=" + t)
     if t
-        Posy.Say(t)
+        Posy.Say(t, None, False)
     else
-        MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say topic missing")
+        PSYLog("PSYDBG say topic missing")
     endif
+EndFunction
+
+int Function WeightedLine()
+    ; Cumulative defaultWeights from config.json: 0.30, 0.25, 0.20, 0.15, 0.10.
+    int pick = Utility.RandomInt(0, 999)
+    if pick < 300
+        return 0
+    elseif pick < 550
+        return 1
+    elseif pick < 750
+        return 2
+    elseif pick < 900
+        return 3
+    endif
+    return 4
 EndFunction
 
 Topic Function TopicForScene(int aiScene)

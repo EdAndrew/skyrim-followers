@@ -33,11 +33,15 @@ def main() -> None:
     ap.add_argument("--fuz", default="voice-work/fuz")
     ap.add_argument("--scripts", default="build/scripts")
     ap.add_argument("--mod", required=True)
-    ap.add_argument("--voice-type", default="FemaleYoungEager",
-                    help="VoiceType folder name used by the NPC VTCK record")
+    ap.add_argument("--voice-type", default=None,
+                    help="VoiceType folder name; defaults to config.json voiceType.edid")
+    ap.add_argument("--config", default="dialogue/v0.2/config.json")
     ap.add_argument("--support-fuz", help="optional folder of extra framework VO FUZ files")
     ap.add_argument("--support-map", default="dialogue/v0.2/support_voice_files.json")
     a = ap.parse_args()
+    if a.voice_type is None:
+        cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
+        a.voice_type = cfg["voiceType"]["edid"]
 
     build, mod = Path(a.build), Path(a.mod)
     mod.mkdir(parents=True, exist_ok=True)

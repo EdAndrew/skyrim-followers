@@ -3,13 +3,15 @@ Scriptname TIF__PSY_Lead Extends TopicInfo Hidden
 Quest Property pDialogueFollower Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG lead begin")
+    PSY_v02_DebugLog.Log("PSYDBG lead begin")
     ; NFF overrides FollowerFollow() and clears alias IsWaiting + packages.
-    (pDialogueFollower as DialogueFollowerScript).FollowerFollow()
+    if pDialogueFollower
+        (pDialogueFollower as DialogueFollowerScript).FollowerFollow()
+    endif
     Actor follower = akSpeakerRef as Actor
     if follower
         follower.SetAV("WaitingForPlayer", 0.0)
         follower.EvaluatePackage()
     endif
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG lead done")
+    PSY_v02_DebugLog.Log("PSYDBG lead done")
 EndFunction

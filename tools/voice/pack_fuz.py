@@ -7,14 +7,20 @@ Verified tools on this machine:
   fuz_extractor.exe -c <fuz> <lip> <xwm>
 """
 import argparse
+import os
 import hashlib
 import json
 import subprocess
 from pathlib import Path
 
-LIP_GENERATOR = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/LipGenerator.exe"
-XWMA_ENCODE = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/Audio/xwmaencode.exe"
-FUZ_EXTRACTOR = "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/fuz_extractor.exe"
+DEFAULT_TOOLS = {
+    "lip": "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/LipGenerator.exe",
+    "xwm": "E:/steam/steamapps/common/Skyrim Special Edition/Tools/Audio/xwmaencode.exe",
+    "fuz": "E:/steam/steamapps/common/Skyrim Special Edition/Tools/LipGen/LipGenerator/fuz_extractor.exe",
+}
+LIP_GENERATOR = DEFAULT_TOOLS["lip"]
+XWMA_ENCODE = DEFAULT_TOOLS["xwm"]
+FUZ_EXTRACTOR = DEFAULT_TOOLS["fuz"]
 
 
 def sha256(path: Path) -> str:
@@ -26,6 +32,7 @@ def sha256(path: Path) -> str:
 
 
 def main() -> None:
+    global LIP_GENERATOR, XWMA_ENCODE, FUZ_EXTRACTOR
     ap = argparse.ArgumentParser()
     ap.add_argument("--lines", default="dialogue/v0.2/lines.json")
     ap.add_argument("--voice-map", default="dialogue/v0.2/voice_files.json")
@@ -33,7 +40,13 @@ def main() -> None:
     ap.add_argument("--out", default="voice-work/fuz")
     ap.add_argument("--manifest", default="voice-work/fuz_manifest.json")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--lip-generator", default=LIP_GENERATOR or "")
+    ap.add_argument("--xwma-encode", default=XWMA_ENCODE or "")
+    ap.add_argument("--fuz-extractor", default=FUZ_EXTRACTOR or "")
     a = ap.parse_args()
+    LIP_GENERATOR = a.lip_generator or os.environ.get("SKYRIM_LIP_GENERATOR", "")
+    XWMA_ENCODE = a.xwma_encode or os.environ.get("SKYRIM_XWMA_ENCODE", "")
+    FUZ_EXTRACTOR = a.fuz_extractor or os.environ.get("SKYRIM_FUZ_EXTRACTOR", "")
 
     lines = json.loads(Path(a.lines).read_text(encoding="utf-8"))["lines"]
     vmap = json.loads(Path(a.voice_map).read_text(encoding="utf-8"))

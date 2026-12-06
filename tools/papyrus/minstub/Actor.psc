@@ -24,6 +24,10 @@ bool Function IsSneaking()
 EndFunction
 bool Function IsPlayerTeammate()
 EndFunction
+bool Function Is3DLoaded()
+EndFunction
+float Function GetActorValue(string asValue)
+EndFunction
 Function EvaluatePackage()
 EndFunction
 Function Say(Topic akTopicToSay, Actor akActorToSpeakAs = None, bool abSpeakInPlayersHead = false)

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from tests.unit_v02.support import (
     build_v02, ctda, dial_edids, info_by_local, load_json,
-    parse_plugin, records_by_sig, u32, zstr,
+    parse_plugin, records_by_sig, ROOT, u32, zstr,
 )
 
 GLOB_FUNC = 74
@@ -27,12 +27,39 @@ class GeneratorDialogueTests(unittest.TestCase):
         cls._tmp.cleanup()
 
     def test_record_counts(self):
-        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 6)
+        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 7)
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 20)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 56)
         self.assertEqual(len(records_by_sig(self.records, "DLBR")), 14)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 1)
+
+    def test_golden_matches_build(self):
+        from pathlib import Path
+        built = (self.tmp / "main/PSY_Posy.esp").read_bytes()
+        committed = (ROOT / "tests/golden/PSY_Posy_v02.esp.golden").read_bytes()
+        self.assertEqual(built, committed, "regenerate golden after intentional ESP changes")
+
+    def test_voice_map_is_reproducible(self):
+        from tools.esp.build_dialogue import voice_file_map
+        cfg = load_json("dialogue/v0.2/config.json")
+        lines = load_json("dialogue/v0.2/lines.json")["lines"]
+        self.assertEqual(voice_file_map(cfg, lines), load_json("dialogue/v0.2/voice_files.json"))
+
+    def test_scene_logic_truth_table_matches_script(self):
+        """M-5: priority markers and design guards stay in the Papyrus script."""
+        from pathlib import Path
+        script = Path("scripts/Source/PSY_v02_DialogueQuestScript.psc").read_text(encoding="utf-8")
+        markers = [
+            "Posy.IsSneaking()", "loc.HasKeyword(LocTypeInn)",
+            "CampKeywords.Length", "loc && (loc.HasKeyword(LocTypeCity)",
+            "GameHour.GetValue()",
+            "Posy.IsPlayerTeammate() && !player.IsInInterior()", "if !player.IsInInterior()",
+        ]
+        positions = [script.index(m) for m in markers]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('RegisterForSingleUpdate(2.0)', script)
+        self.assertIn('Utility.GetCurrentRealTime()', script)
 
     def test_seq_generated(self):
         seq = self.tmp / "main/SEQ/PSY_Posy.seq"
@@ -49,6 +76,46 @@ class GeneratorDialogueTests(unittest.TestCase):
             parent_edid = self.edids.get(self.infos[local]["parent"])
             self.assertEqual(parent_edid, meta["topic"], line_id)
             self.assertRegex(meta["fuz"], r"^PSY_v02_Di_[A-Za-z0-9_]+_[0-9A-F]{8}_1\.fuz$")
+
+
+    def test_vmad_object_properties_have_correct_master_index(self):
+        """VMAD object FormIDs must match CTDA/ESP master-index encoding."""
+        import struct
+        masters = load_json("esp/src/plugin.json")["masters"]
+        own_index = len(masters)
+        forms = load_json("build/v02_forms.json")["forms"]
+        own_locals = {int(v, 16) for v in forms.values()}
+        checked = 0
+        for rec in records_by_sig(self.records, "QUST") + records_by_sig(self.records, "INFO"):
+            vmad = b"".join(rec["subs"].get("VMAD", []))
+            if not vmad:
+                continue
+            p = 6
+            _ver, _fmt, nscripts = struct.unpack_from("<HHH", vmad, 0)
+            for _ in range(nscripts):
+                n = struct.unpack_from("<H", vmad, p)[0]
+                p += 2 + n + 1
+                nprops = struct.unpack_from("<H", vmad, p)[0]
+                p += 2
+                for _ in range(nprops):
+                    n = struct.unpack_from("<H", vmad, p)[0]
+                    p += 2 + n
+                    typ = vmad[p]
+                    p += 2
+                    if typ == 1:
+                        _zero, _alias, fid = struct.unpack_from("<HHI", vmad, p)
+                        p += 8
+                        local = fid & 0x00FFFFFF
+                        if local in own_locals:
+                            self.assertEqual(fid >> 24, own_index,
+                                             f"{rec['sig']} {hex(rec['formid'])}: {hex(fid)}")
+                            checked += 1
+                    elif typ == 11:
+                        cnt = struct.unpack_from("<I", vmad, p)[0]
+                        p += 4 + 8 * cnt
+                    else:
+                        raise AssertionError(f"unexpected VMAD property type {typ}")
+        self.assertGreater(checked, 10)
 
     def test_intro_chain_and_voice_names(self):
         # Each intro line is a separate DIAL topic; TCLT points to the next

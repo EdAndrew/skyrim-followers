@@ -4,7 +4,15 @@ Scriptname TIF__INTRO_DECLINE Extends TopicInfo Hidden
 GlobalVariable Property PSY_v02_IntroState Auto
 
 Function Fragment_0(ObjectReference akSpeakerRef)
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG intro decline begin")
-    PSY_v02_IntroState.SetValueInt(2)
-    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG intro decline done")
+    PSY_v02_DebugLog.Log("PSYDBG intro decline begin")
+    GlobalVariable introState = PSY_v02_IntroState
+    if !introState
+        introState = Game.GetFormFromFile(0x00000807, "PSY_Posy.esp") as GlobalVariable
+    endif
+    if introState
+        introState.SetValueInt(2)
+    else
+        PSY_v02_DebugLog.Log("PSYDBG intro state missing")
+    endif
+    PSY_v02_DebugLog.Log("PSYDBG intro decline done")
 EndFunction

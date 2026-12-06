@@ -42,7 +42,8 @@ class DeployLayoutTests(unittest.TestCase):
                 (scripts / name).write_bytes(b"PEX")
 
             mod = tmp / "mod"
-            voice_dir = mod / "Sound/Voice/PSY_Posy.esp/FemaleYoungEager"
+            voice_type = load_json("dialogue/v0.2/config.json")["voiceType"]["edid"]
+            voice_dir = mod / "Sound/Voice/PSY_Posy.esp" / voice_type
             voice_dir.mkdir(parents=True)
             (voice_dir / "STALE.fuz").write_bytes(b"OLD")
 
@@ -70,6 +71,13 @@ class DeployLayoutTests(unittest.TestCase):
             lower = path.lower()
             self.assertFalse(lower.endswith((".wav", ".xwm", ".lip", ".fuz", ".pex",
                                              ".nif", ".dds", ".bsa", ".ba2")), path)
+
+    def test_deploy_default_voice_type_matches_config(self):
+        cfg = load_json("dialogue/v0.2/config.json")
+        result = subprocess.run([sys.executable, str(DEPLOY), "--help"],
+                                cwd=ROOT, capture_output=True, text=True, check=True)
+        self.assertNotIn("default: FemaleYoungEager", result.stdout)
+        self.assertIn('cfg["voiceType"]["edid"]', (ROOT / DEPLOY.relative_to(ROOT)).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

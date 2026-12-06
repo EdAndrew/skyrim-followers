@@ -10,11 +10,25 @@ It can also be run standalone to write a merged spec for inspection.
 import json
 from pathlib import Path
 
+AV_WAITING_FOR_PLAYER = 95  # GetActorValue param; keep in sync with build_esp.py
+from pathlib import Path
+
 
 def load_pair(config_path, lines_path):
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     lines = json.loads(Path(lines_path).read_text(encoding="utf-8"))["lines"]
     return config, lines
+
+
+def normalize_conditions(conditions):
+    """Allow named ActorValue params in config instead of bare magic numbers."""
+    out = []
+    for cond in conditions:
+        c = dict(cond)
+        if c.get("param") == "WaitingForPlayer":
+            c["param"] = AV_WAITING_FOR_PLAYER
+        out.append(c)
+    return out
 
 
 def merge_spec(spec, config, lines):
@@ -36,8 +50,16 @@ def merge_spec(spec, config, lines):
 
     q = config["quest"]
     qname = q["edid"]
+    masters = spec.get("masters") or [spec.get("master", "Skyrim.esm")]
+    own_index = len(masters)
     def ownref(local):
-        return f"0x{(int(q['id'], 16) & 0xFF000000) | int(local, 16):08X}"
+        """Full on-disk FormID for one of this plugin's own records.
+
+        own_index is the master-slot byte used in ESP records (0x07 here);
+        CTDA and VMAD must agree. Runtime ESPFE compaction to FE:xxx is
+        handled by the engine.
+        """
+        return f"0x{(own_index << 24) | int(local, 16):08X}"
 
     topic_values = [config["sceneTopics"][s]["id"] for s in
                     ["combat_start", "combat_victory", "sneak", "tavern", "campfire",
@@ -48,13 +70,16 @@ def merge_spec(spec, config, lines):
         "script": "PSY_v02_DialogueQuestScript",
         "scriptProperties": [
             {"name": p, "form": ownref(g["id"])} for p, g in config["globals"].items()
-            if p in ("PSY_v02_AmbientScene", "PSY_v02_AmbientLine", "PSY_v02_NoTriggerPermille", "PSY_v02_CooldownSeconds")
+            if p in ("PSY_v02_AmbientScene", "PSY_v02_AmbientLine", "PSY_v02_NoTriggerPermille",
+                     "PSY_v02_CooldownSeconds", "PSY_v02_ConfigVersion")
         ] + [
             {"name": "GameHour", "form": "0x00000038"},
             {"name": "LocTypeInn", "form": "0x0001CB87"},
             {"name": "LocTypeCity", "form": "0x00013168"},
             {"name": "LocTypeTown", "form": "0x00013166"},
-            {"name": "LocTypeDungeon", "form": "0x000130DB"},
+            {"name": "CampKeywords", "type": "arrayObject", "values": [
+                "0x000130DF", "0x000130E5", "0x000130E8", "0x000130EE", "0x000130E9"
+            ]},
             {"name": "Posy", "form": ownref("0x806")},
         ] + [
             {"name": "PSY_v02_Topic_" + s, "form": ownref(meta["id"])}
@@ -95,6 +120,7 @@ def merge_spec(spec, config, lines):
         return r
 
     branch = {"edid": "PSY_v02_IntroBranch", "id": "0x910"}
+    intro_pending = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 0}]
     not_allowed = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "!=", "value": 1}]
     declined = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 2}]
     choice_topics = ["PSY_v02_IntroYes", "PSY_v02_IntroNo"]
@@ -109,7 +135,7 @@ def merge_spec(spec, config, lines):
         ("PSY_v02_Intro04", "INTRO_04", None),
     ]
     for idx, (edid, line_id, next_topic) in enumerate(intro_steps):
-        row = response(intro[line_id], topic_conditions=not_allowed)
+        row = response(intro[line_id], topic_conditions=intro_pending)
         if next_topic:
             row["flags"] = ["invisibleContinue"]
             row["linkTo"] = next_topic
@@ -118,7 +144,7 @@ def merge_spec(spec, config, lines):
             row["linkTo"] = choice_topics
         topic = {
             "edid": edid,
-            "id": (config["topics"]["PSY_v02_IntroHello"]["id"] if idx == 0
+            "id": (config["topics"]["PSY_v02_IntroAsk"]["id"] if idx == 0
                    else config["topics"][edid]["id"]),
             "kind": "custom", "quest": qname, "priority": 60 - idx,
             "branchRef": branch["edid"], "responses": [row],
@@ -126,7 +152,7 @@ def merge_spec(spec, config, lines):
         if idx == 0:
             topic.pop("branchRef")
             topic["branch"] = branch
-            topic["prompt"] = config["topics"]["PSY_v02_IntroHello"]["prompt"]
+            topic["prompt"] = config["topics"]["PSY_v02_IntroAsk"]["prompt"]
         spec["topics"].append(topic)
     # Declined state: re-entry topic with same linked choice set.
     reask = response(intro["INTRO_REASK"], topic_conditions=declined)
@@ -160,7 +186,7 @@ def merge_spec(spec, config, lines):
             "scriptName": opt["script"], "scriptProperties": props,
             "conditions": [
                 {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
-            ] + [dict(x) for x in opt["conditions"]],
+            ] + [dict(x) for x in normalize_conditions(opt["conditions"])],
         }
         topic = {
             "edid": opt["edid"], "id": opt["id"], "kind": "custom",
@@ -193,6 +219,10 @@ def voice_file_map(config, lines):
     Verified against RovanMarketStall.esp, nwsFollowerFramework.esp, Toccata.esp,
     Auri, Sofia and FDE Lydia CK-made voice folders.
     """
+    follower_topic = {
+        "FOLLOW_AGREE": "PSY_v02_FollowMe", "WAIT_AGREE": "PSY_v02_WaitHere",
+        "LEAD_AGREE": "PSY_v02_LeadWay", "DISMISS_AGREE": "PSY_v02_Dismiss",
+    }
     intro_topic = {
         "INTRO_01": "PSY_v02_IntroAsk", "INTRO_02": "PSY_v02_Intro02",
         "INTRO_03": "PSY_v02_Intro03", "INTRO_04": "PSY_v02_Intro04",
@@ -202,7 +232,7 @@ def voice_file_map(config, lines):
     quest_prefix = config["quest"]["edid"][:10]
     result = {}
     for line in lines:
-        topic = intro_topic.get(line["id"])
+        topic = intro_topic.get(line["id"]) or follower_topic.get(line["id"])
         if not topic:
             topic = "PSY_v02_Ambient_" + line["scene"]
         local = int(line["infoId"], 16) & 0x00FFFFFF

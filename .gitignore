@@ -39,7 +39,6 @@ voice-work/
 *.xwm
 *.lip
 *.pex
-dialogue/v0.2/selected_takes.json
 
 # Editor / OS
 .idea/

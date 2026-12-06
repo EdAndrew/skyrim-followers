@@ -31,13 +31,15 @@ class IntroStateTests(unittest.TestCase):
             result[zstr(record["subs"]["EDID"][0])] = f32(record["subs"]["FLTV"][0])
         return result
 
-    def test_five_globals_with_expected_initial_values(self):
+    def test_globals_with_expected_initial_values(self):
         values = self._globals()
         self.assertEqual(values["PSY_v02_IntroState"], 0)
         self.assertEqual(values["PSY_v02_AmbientScene"], 0)
         self.assertEqual(values["PSY_v02_AmbientLine"], -1)
         self.assertEqual(values["PSY_v02_NoTriggerPermille"], 800)
         self.assertEqual(values["PSY_v02_CooldownSeconds"], 75.0)
+        self.assertEqual(values["PSY_v02_ConfigVersion"], 0)
+        self.assertEqual(values["PSY_v02_Debug"], 0)
 
     def test_actions_set_intro_state(self):
         self.assertEqual(self.lines["INTRO_ACCEPT"]["actions"],

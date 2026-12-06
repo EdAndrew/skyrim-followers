@@ -5,19 +5,19 @@
     "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000820_1.fuz"
   },
   "INTRO_02": {
-    "topic": "PSY_v02_IntroAsk",
+    "topic": "PSY_v02_Intro02",
     "infoId": "0x0821",
-    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000821_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Intro02_00000821_1.fuz"
   },
   "INTRO_03": {
-    "topic": "PSY_v02_IntroAsk",
+    "topic": "PSY_v02_Intro03",
     "infoId": "0x0822",
-    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000822_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Intro03_00000822_1.fuz"
   },
   "INTRO_04": {
-    "topic": "PSY_v02_IntroAsk",
+    "topic": "PSY_v02_Intro04",
     "infoId": "0x0823",
-    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000823_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Intro04_00000823_1.fuz"
   },
   "INTRO_ACCEPT": {
     "topic": "PSY_v02_IntroYes",

@@ -29,7 +29,7 @@ class GeneratorDialogueTests(unittest.TestCase):
     def test_record_counts(self):
         self.assertEqual(len(records_by_sig(self.records, "GLOB")), 5)
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
-        self.assertEqual(len(records_by_sig(self.records, "DIAL")), 13)
+        self.assertEqual(len(records_by_sig(self.records, "DIAL")), 16)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 52)
         self.assertEqual(len(records_by_sig(self.records, "DLBR")), 1)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 0)
@@ -51,15 +51,18 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertRegex(meta["fuz"], r"^PSY_v02_Di_[A-Za-z0-9_]+_[0-9A-F]{8}_1\.fuz$")
 
     def test_intro_chain_and_voice_names(self):
-        for i in range(1, 4):
-            current = self.infos[0x820 + i - 1]
-            nxt = self.infos[0x820 + i]
-            self.assertEqual(u32(current["subs"]["TCLT"][0]), nxt["formid"])
-            self.assertIn("invisibleContinue", self._flags(current))
+        # Each intro line is a separate DIAL topic; TCLT points to the next
+        # topic form, not to the next INFO.
+        for local in (0x820, 0x821, 0x822):
+            self.assertIn("invisibleContinue", self._flags(self.infos[local]))
         # Final intro line links to the two choice topics, and the choices
         # are separate topics with FULL prompts (CK tutorial flow).
-        links = [u32(v) for v in self.infos[0x823]["subs"]["TCLT"]]
-        self.assertEqual(links, [0x07000811, 0x07000812])
+        links = [u32(v) for v in self.infos[0x820]["subs"]["TCLT"]]
+        self.assertEqual(links, [0x0700081D])
+        self.assertEqual([u32(v) for v in self.infos[0x821]["subs"]["TCLT"]], [0x0700081E])
+        self.assertEqual([u32(v) for v in self.infos[0x822]["subs"]["TCLT"]], [0x0700081F])
+        self.assertEqual([u32(v) for v in self.infos[0x823]["subs"]["TCLT"]],
+                         [0x07000811, 0x07000812])
         self.assertNotIn("invisibleContinue", self._flags(self.infos[0x823]))
 
     def test_choice_topics_have_prompts(self):

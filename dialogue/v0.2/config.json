@@ -73,6 +73,18 @@
         "en": "Ask Posy again",
         "zh": "再问问珀西"
       }
+    },
+    "PSY_v02_Intro02": {
+      "id": "0x81D",
+      "kind": "custom"
+    },
+    "PSY_v02_Intro03": {
+      "id": "0x81E",
+      "kind": "custom"
+    },
+    "PSY_v02_Intro04": {
+      "id": "0x81F",
+      "kind": "custom"
     }
   },
   "sceneTopics": {

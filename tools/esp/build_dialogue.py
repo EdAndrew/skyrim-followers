@@ -91,30 +91,35 @@ def merge_spec(spec, config, lines):
     declined = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 2}]
     choice_topics = ["PSY_v02_IntroYes", "PSY_v02_IntroNo"]
 
-    def intro_chain():
-        rows = []
-        for i in range(1, 5):
-            line = intro[f"INTRO_0{i}"]
-            row = response(line, topic_edid="PSY_v02_IntroAsk", topic_conditions=not_allowed)
-            if i < 4:
-                row["flags"] = ["invisibleContinue"]
-                row["linkTo"] = f"INFO:PSY_v02_IntroAsk:INTRO_0{i + 1}"
-            else:
-                # NPC question: TCLT links to linked choice topics; their INFOs
-                # carry RNAM (player text) and reply text (NPC text).
-                row["flags"] = []
-                row.pop("linkTo", None)
-                row["linkTo"] = choice_topics
-            rows.append(row)
-        return rows
-
-    # Single entry topic: player prompt -> NPC introduction -> linked choices.
-    spec["topics"].append({
-        "edid": "PSY_v02_IntroAsk", "id": config["topics"]["PSY_v02_IntroHello"]["id"],
-        "kind": "custom", "quest": qname,
-        "prompt": config["topics"]["PSY_v02_IntroHello"]["prompt"], "priority": 60,
-        "branch": branch, "responses": intro_chain(),
-    })
+    # Each intro line is its own linked topic. TCLT must point at the next
+    # DIAL topic, not at the next INFO; the latter makes the engine replay the
+    # first response. Layout verified against FDE Lydia aaLydiaIntro1/102.
+    intro_steps = [
+        ("PSY_v02_IntroAsk", "INTRO_01", "PSY_v02_Intro02"),
+        ("PSY_v02_Intro02", "INTRO_02", "PSY_v02_Intro03"),
+        ("PSY_v02_Intro03", "INTRO_03", "PSY_v02_Intro04"),
+        ("PSY_v02_Intro04", "INTRO_04", None),
+    ]
+    for idx, (edid, line_id, next_topic) in enumerate(intro_steps):
+        row = response(intro[line_id], topic_conditions=not_allowed)
+        if next_topic:
+            row["flags"] = ["invisibleContinue"]
+            row["linkTo"] = next_topic
+        else:
+            row["flags"] = []
+            row["linkTo"] = choice_topics
+        topic = {
+            "edid": edid,
+            "id": (config["topics"]["PSY_v02_IntroHello"]["id"] if idx == 0
+                   else config["topics"][edid]["id"]),
+            "kind": "custom", "quest": qname, "priority": 60 - idx,
+            "branchRef": branch["edid"], "responses": [row],
+        }
+        if idx == 0:
+            topic.pop("branchRef")
+            topic["branch"] = branch
+            topic["prompt"] = config["topics"]["PSY_v02_IntroHello"]["prompt"]
+        spec["topics"].append(topic)
     # Declined state: re-entry topic with same linked choice set.
     reask = response(intro["INTRO_REASK"], topic_conditions=declined)
     reask["flags"] = []
@@ -156,8 +161,8 @@ def voice_file_map(config, lines):
     Auri, Sofia and FDE Lydia CK-made voice folders.
     """
     intro_topic = {
-        "INTRO_01": "PSY_v02_IntroAsk", "INTRO_02": "PSY_v02_IntroAsk",
-        "INTRO_03": "PSY_v02_IntroAsk", "INTRO_04": "PSY_v02_IntroAsk",
+        "INTRO_01": "PSY_v02_IntroAsk", "INTRO_02": "PSY_v02_Intro02",
+        "INTRO_03": "PSY_v02_Intro03", "INTRO_04": "PSY_v02_Intro04",
         "INTRO_REASK": "PSY_v02_IntroReask",
         "INTRO_ACCEPT": "PSY_v02_IntroYes", "INTRO_DECLINE": "PSY_v02_IntroNo",
     }

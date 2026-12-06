@@ -31,6 +31,8 @@ def main() -> None:
     ap.add_argument("--candidates", default="voice-work/candidates")
     ap.add_argument("--out", default="voice-work/selected")
     ap.add_argument("--sample-rate", type=int, default=TARGET_RATE)
+    ap.add_argument("--gain", type=float, default=1.0,
+                    help="linear gain before peak protection (1.2 = +20%%)")
     a = ap.parse_args()
 
     selected = json.loads(Path(a.selected).read_text(encoding="utf-8"))
@@ -43,12 +45,28 @@ def main() -> None:
         if data.ndim > 1:
             data = data.mean(axis=1)
         data = resample(data, rate, a.sample_rate)
+        # Soft limiter keeps peaks under -1 dBFS while preserving the requested
+        # loudness increase below the knee. A plain peak normalize would undo
+        # the gain entirely for already-normalized source takes.
+        knee = CEILING * 0.70
+        data = data * a.gain
+        abs_data = np.abs(data)
+        over = abs_data > knee
+        if np.any(over):
+            excess = abs_data[over] - knee
+            limited = knee + (CEILING - knee) * np.tanh(excess / (CEILING - knee))
+            data[over] = np.sign(data[over]) * limited
         peak = float(np.max(np.abs(data))) if len(data) else 0.0
         if peak > CEILING:
             data = data * (CEILING / peak)
+        rms = float(np.sqrt(np.mean(np.square(data)))) if len(data) else 0.0
         dst = out / f"{lid}.wav"
         sf.write(dst, data, a.sample_rate, subtype="PCM_16")
-        manifest.append({"id": lid, "take": take, "path": dst.as_posix(), "peak": round(float(np.max(np.abs(data))), 6)})
+        manifest.append({
+            "id": lid, "take": take, "path": dst.as_posix(),
+            "gain": a.gain, "rms": round(rms, 6),
+            "peak": round(float(np.max(np.abs(data))), 6),
+        })
         print(f"{lid}: take {take} -> {a.sample_rate}Hz")
     Path(out / "normalize_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

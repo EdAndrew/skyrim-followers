@@ -92,7 +92,9 @@ Event OnUpdate()
         endif
     endif
     wasInCombat = inCombat
-    RegisterForSingleUpdate(1.0)
+    ; 100% validation mode: NoTrigger=0, but respect the configured cooldown
+    ; so voice clips do not overlap every second.
+    RegisterForSingleUpdate(PSY_v02_CooldownSeconds.GetValue())
 EndEvent
 
 int Function DetectScene()
@@ -124,6 +126,7 @@ EndFunction
 
 Function TrySay(int aiScene, bool abForce)
     int roll = Utility.RandomInt(0, 999)
+    MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG trigger roll=" + roll + " noTrigger=" + PSY_v02_NoTriggerPermille.GetValueInt())
     if !abForce && roll < PSY_v02_NoTriggerPermille.GetValueInt()
         MiscUtil.WriteToFile("Data/PSY_Posy_v02_Debug.log", "PSYDBG say skipped by roll")
         return

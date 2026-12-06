@@ -26,5 +26,5 @@ bool Function IsPlayerTeammate()
 EndFunction
 Function EvaluatePackage()
 EndFunction
-Function Say(Topic akTopic)
+Function Say(Topic akTopicToSay, Actor akActorToSpeakAs = None, bool abSpeakInPlayersHead = false)
 EndFunction

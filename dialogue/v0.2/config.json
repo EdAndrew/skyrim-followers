@@ -112,8 +112,8 @@
         "zh": "带路吧。"
       },
       "condition": {
-        "func": "GetGlobalValue",
-        "form": "PSY_v02_FollowerState",
+        "func": "GetInFaction",
+        "form": "Skyrim.esm|0x0005C84E",
         "value": 0
       },
       "property": "pDialogueFollower",
@@ -136,8 +136,8 @@
         "zh": "我就待在这儿。"
       },
       "condition": {
-        "func": "GetGlobalValue",
-        "form": "PSY_v02_FollowerState",
+        "func": "GetInFaction",
+        "form": "Skyrim.esm|0x0005C84E",
         "value": 1
       },
       "property": "DialogueFollower",
@@ -160,8 +160,8 @@
         "zh": "我跟在你后面。"
       },
       "condition": {
-        "func": "GetGlobalValue",
-        "form": "PSY_v02_FollowerState",
+        "func": "GetInFaction",
+        "form": "Skyrim.esm|0x0005C84E",
         "value": 1
       },
       "property": "DialogueFollower",
@@ -184,8 +184,8 @@
         "zh": "如你所愿。"
       },
       "condition": {
-        "func": "GetGlobalValue",
-        "form": "PSY_v02_FollowerState",
+        "func": "GetInFaction",
+        "form": "Skyrim.esm|0x0005C84E",
         "value": 1
       },
       "property": "pDialogueFollower",

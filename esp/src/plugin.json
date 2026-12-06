@@ -110,6 +110,7 @@
       "weight": 70.0,
       "factions": [
         { "faction": "Skyrim.esm|0x0005C84E", "rank": -1 },
+        { "faction": "Skyrim.esm|0x0005C84C", "rank": 0 },
         { "faction": "Skyrim.esm|0x0005C84D", "rank": 0 }
       ],
       "packages": [

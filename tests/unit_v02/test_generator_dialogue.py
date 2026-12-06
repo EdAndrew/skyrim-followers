@@ -110,13 +110,13 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertIn(script, vmad, hex(local))
             conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
             self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803 for c in conds), hex(local))
-            self.assertTrue(any(c["func"] == 74 and c["param1"] == 0x0700080E for c in conds), hex(local))
+            self.assertTrue(any(c["func"] == 71 and c["param1"] == 0x0005C84E for c in conds), hex(local))
         vmad = b"".join(self.infos[0x870]["subs"].get("VMAD", []))
         self.assertIn(b"pDialogueFollower", vmad)
         vmad = b"".join(self.infos[0x873]["subs"].get("VMAD", []))
         self.assertIn(b"pDialogueFollower", vmad)
-        self.assertEqual([ctda(v)["value"] for v in self.infos[0x870]["subs"]["CTDA"] if ctda(v)["func"] == 74], [0.0])
-        self.assertEqual([ctda(v)["value"] for v in self.infos[0x873]["subs"]["CTDA"] if ctda(v)["func"] == 74], [1.0])
+        self.assertEqual([ctda(v)["value"] for v in self.infos[0x870]["subs"]["CTDA"] if ctda(v)["func"] == 71], [0.0])
+        self.assertEqual([ctda(v)["value"] for v in self.infos[0x873]["subs"]["CTDA"] if ctda(v)["func"] == 71], [1.0])
         topics = {zstr(r["subs"]["EDID"][0]) for r in records_by_sig(self.records, "DIAL")}
         self.assertTrue({"PSY_v02_FollowMe", "PSY_v02_WaitHere",
                          "PSY_v02_LeadWay", "PSY_v02_Dismiss"} <= topics)

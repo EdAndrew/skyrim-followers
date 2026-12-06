@@ -10,7 +10,7 @@ Function Fragment_0(ObjectReference akSpeakerRef)
     if follower
         follower.SetAV("WaitingForPlayer", 0.0)
     endif
-    GlobalVariable followerStateVar = Game.GetFormFromFile(0x0700080E, "PSY_Posy.esp") as GlobalVariable
+    GlobalVariable followerStateVar = Game.GetFormFromFile(0x0000080E, "PSY_Posy.esp") as GlobalVariable
     if followerStateVar
         followerStateVar.SetValueInt(0)
     endif

@@ -131,9 +131,11 @@ def build_npc(spec, npc, text, template, face=None):
         overrides["DOFT"] = [fid(npc["defaultOutfit"])]
 
     if "factions" in npc:
-        # SNAM = faction FormID + signed rank (int32). CK writes -1 as 0xFFFFFFFF.
+        # UESP NPC_/SNAM: formid + int8 rank + int8[3] unused. CK and mature
+        # followers write -1 as FF 00 00 00, not int32 0xFFFFFFFF.
         overrides["SNAM"] = [
-            struct.pack("<Ii", spec.fid(f["faction"]), int(f.get("rank", 0)))
+            struct.pack("<I", spec.fid(f["faction"])) +
+            bytes([int(f.get("rank", 0)) & 0xFF, 0, 0, 0])
             for f in npc["factions"]
         ]
     if "packages" in npc:

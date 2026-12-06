@@ -17,6 +17,8 @@ class ProbabilityConfigTests(unittest.TestCase):
     def test_default_ambient_config(self):
         ambient = self.cfg["ambient"]
         self.assertEqual(ambient["noTriggerPermille"], 800)
+        self.assertEqual(ambient["combatNoTriggerPermille"], 500)
+        self.assertLess(ambient["combatNoTriggerPermille"], ambient["noTriggerPermille"])
         self.assertEqual(len(ambient["defaultWeights"]), 5)
         self.assertAlmostEqual(sum(ambient["defaultWeights"]), 1.0)
         self.assertGreater(ambient["cooldownSeconds"], 0)

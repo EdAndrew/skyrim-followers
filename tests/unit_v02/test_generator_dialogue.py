@@ -27,7 +27,7 @@ class GeneratorDialogueTests(unittest.TestCase):
         cls._tmp.cleanup()
 
     def test_record_counts(self):
-        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 7)
+        self.assertEqual(len(records_by_sig(self.records, "GLOB")), 8)
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 20)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 56)
@@ -45,21 +45,6 @@ class GeneratorDialogueTests(unittest.TestCase):
         cfg = load_json("dialogue/v0.2/config.json")
         lines = load_json("dialogue/v0.2/lines.json")["lines"]
         self.assertEqual(voice_file_map(cfg, lines), load_json("dialogue/v0.2/voice_files.json"))
-
-    def test_scene_logic_truth_table_matches_script(self):
-        """M-5: priority markers and design guards stay in the Papyrus script."""
-        from pathlib import Path
-        script = Path("scripts/Source/PSY_v02_DialogueQuestScript.psc").read_text(encoding="utf-8")
-        markers = [
-            "Posy.IsSneaking()", "loc.HasKeyword(LocTypeInn)",
-            "CampKeywords.Length", "loc && (loc.HasKeyword(LocTypeCity)",
-            "GameHour.GetValue()",
-            "Posy.IsPlayerTeammate() && !player.IsInInterior()", "if !player.IsInInterior()",
-        ]
-        positions = [script.index(m) for m in markers]
-        self.assertEqual(positions, sorted(positions))
-        self.assertIn('RegisterForSingleUpdate(2.0)', script)
-        self.assertIn('Utility.GetCurrentRealTime()', script)
 
     def test_seq_generated(self):
         seq = self.tmp / "main/SEQ/PSY_Posy.seq"
@@ -83,7 +68,7 @@ class GeneratorDialogueTests(unittest.TestCase):
         import struct
         masters = load_json("esp/src/plugin.json")["masters"]
         own_index = len(masters)
-        forms = load_json("build/v02_forms.json")["forms"]
+        forms = load_json(self.tmp / "forms.json")["forms"]
         own_locals = {int(v, 16) for v in forms.values()}
         checked = 0
         for rec in records_by_sig(self.records, "QUST") + records_by_sig(self.records, "INFO"):

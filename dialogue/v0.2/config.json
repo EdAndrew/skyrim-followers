@@ -14,6 +14,7 @@
   },
   "ambient": {
     "noTriggerPermille": 800,
+    "combatNoTriggerPermille": 500,
     "cooldownSeconds": 75,
     "defaultWeights": [
       0.3,
@@ -53,6 +54,11 @@
       "id": "0x80F",
       "type": "short",
       "value": 0
+    },
+    "PSY_v02_CombatNoTriggerPermille": {
+      "id": "0x8A1",
+      "type": "short",
+      "value": 500
     },
     "PSY_v02_Debug": {
       "id": "0x8A0",

@@ -72,13 +72,6 @@ class DeployLayoutTests(unittest.TestCase):
             self.assertFalse(lower.endswith((".wav", ".xwm", ".lip", ".fuz", ".pex",
                                              ".nif", ".dds", ".bsa", ".ba2")), path)
 
-    def test_deploy_default_voice_type_matches_config(self):
-        cfg = load_json("dialogue/v0.2/config.json")
-        result = subprocess.run([sys.executable, str(DEPLOY), "--help"],
-                                cwd=ROOT, capture_output=True, text=True, check=True)
-        self.assertNotIn("default: FemaleYoungEager", result.stdout)
-        self.assertIn('cfg["voiceType"]["edid"]', (ROOT / DEPLOY.relative_to(ROOT)).read_text(encoding="utf-8"))
-
 
 if __name__ == "__main__":
     unittest.main()

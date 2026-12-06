@@ -8,5 +8,9 @@ Function Fragment_0(ObjectReference akSpeakerRef)
     if pDialogueFollower
         (pDialogueFollower as DialogueFollowerScript).SetFollower(akSpeakerRef)
     endif
+    Actor follower = akSpeakerRef as Actor
+    if follower
+        follower.EvaluatePackage()
+    endif
     PSY_v02_DebugLog.Log("PSYDBG follow done")
 EndFunction

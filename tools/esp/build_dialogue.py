@@ -10,8 +10,8 @@ It can also be run standalone to write a merged spec for inspection.
 import json
 from pathlib import Path
 
-AV_WAITING_FOR_PLAYER = 95  # GetActorValue param; keep in sync with build_esp.py
-from pathlib import Path
+# GetActorValue params by name (CK actor value enum). Extend here, not with bare numbers in config.json.
+ACTOR_VALUES = {"WaitingForPlayer": 95}
 
 
 def load_pair(config_path, lines_path):
@@ -25,8 +25,10 @@ def normalize_conditions(conditions):
     out = []
     for cond in conditions:
         c = dict(cond)
-        if c.get("param") == "WaitingForPlayer":
-            c["param"] = AV_WAITING_FOR_PLAYER
+        if isinstance(c.get("param"), str):
+            if c["param"] not in ACTOR_VALUES:
+                raise ValueError(f"unknown ActorValue name {c['param']!r}; add it to ACTOR_VALUES")
+            c["param"] = ACTOR_VALUES[c["param"]]
         out.append(c)
     return out
 
@@ -44,6 +46,8 @@ def merge_spec(spec, config, lines):
         value = g["value"]
         if edid == "PSY_v02_NoTriggerPermille":
             value = config["ambient"]["noTriggerPermille"]
+        elif edid == "PSY_v02_CombatNoTriggerPermille":
+            value = config["ambient"]["combatNoTriggerPermille"]
         elif edid == "PSY_v02_CooldownSeconds":
             value = config["ambient"]["cooldownSeconds"]
         spec["globals"].append({"edid": edid, "id": g["id"], "type": g["type"], "value": value})
@@ -71,7 +75,8 @@ def merge_spec(spec, config, lines):
         "scriptProperties": [
             {"name": p, "form": ownref(g["id"])} for p, g in config["globals"].items()
             if p in ("PSY_v02_AmbientScene", "PSY_v02_AmbientLine", "PSY_v02_NoTriggerPermille",
-                     "PSY_v02_CooldownSeconds", "PSY_v02_ConfigVersion")
+                     "PSY_v02_CooldownSeconds", "PSY_v02_ConfigVersion", "PSY_v02_Debug",
+                     "PSY_v02_CombatNoTriggerPermille")
         ] + [
             {"name": "GameHour", "form": "0x00000038"},
             {"name": "LocTypeInn", "form": "0x0001CB87"},

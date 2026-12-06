@@ -40,13 +40,14 @@ def main() -> None:
     ap.add_argument("--out", default="voice-work/fuz")
     ap.add_argument("--manifest", default="voice-work/fuz_manifest.json")
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--lip-generator", default=LIP_GENERATOR or "")
-    ap.add_argument("--xwma-encode", default=XWMA_ENCODE or "")
-    ap.add_argument("--fuz-extractor", default=FUZ_EXTRACTOR or "")
+    # Precedence: CLI argument > environment variable > built-in default.
+    ap.add_argument("--lip-generator")
+    ap.add_argument("--xwma-encode")
+    ap.add_argument("--fuz-extractor")
     a = ap.parse_args()
-    LIP_GENERATOR = a.lip_generator or os.environ.get("SKYRIM_LIP_GENERATOR", "")
-    XWMA_ENCODE = a.xwma_encode or os.environ.get("SKYRIM_XWMA_ENCODE", "")
-    FUZ_EXTRACTOR = a.fuz_extractor or os.environ.get("SKYRIM_FUZ_EXTRACTOR", "")
+    LIP_GENERATOR = a.lip_generator or os.environ.get("SKYRIM_LIP_GENERATOR") or DEFAULT_TOOLS["lip"]
+    XWMA_ENCODE = a.xwma_encode or os.environ.get("SKYRIM_XWMA_ENCODE") or DEFAULT_TOOLS["xwm"]
+    FUZ_EXTRACTOR = a.fuz_extractor or os.environ.get("SKYRIM_FUZ_EXTRACTOR") or DEFAULT_TOOLS["fuz"]
 
     lines = json.loads(Path(a.lines).read_text(encoding="utf-8"))["lines"]
     vmap = json.loads(Path(a.voice_map).read_text(encoding="utf-8"))

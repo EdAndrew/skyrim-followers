@@ -40,6 +40,7 @@ class IntroStateTests(unittest.TestCase):
         self.assertEqual(values["PSY_v02_CooldownSeconds"], 75.0)
         self.assertEqual(values["PSY_v02_ConfigVersion"], 0)
         self.assertEqual(values["PSY_v02_Debug"], 0)
+        self.assertEqual(values["PSY_v02_CombatNoTriggerPermille"], 500)
 
     def test_actions_set_intro_state(self):
         self.assertEqual(self.lines["INTRO_ACCEPT"]["actions"],

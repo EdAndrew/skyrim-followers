@@ -35,7 +35,6 @@ INFO_FLAGS = {"goodbye": 0x1, "random": 0x2, "sayOnce": 0x4, "randomEnd": 0x20, 
 TOPIC_KINDS = {"custom": (0, 0, b"CUST"), "hello": (7, 0x4F, b"HELO"), "goodbye": (7, 0x4E, b"GBYE"),
                "idle": (7, 0x5E, b"IDLE")}
 GLOBAL_TYPES = {"short": b"s", "long": b"l", "float": b"f"}
-AV_WAITING_FOR_PLAYER = 95  # GetActorValue param, CK actor value enum
 # Book models copied from Skyrim.esm: (MODL, INAM = STAT inventory art in Skyrim.esm, MODT texture hashes).
 BOOK_MODELS = {
     "basicBook07": ("Clutter\\Books\\BasicBook07.nif", 0x00015417,

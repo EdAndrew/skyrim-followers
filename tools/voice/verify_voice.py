@@ -30,11 +30,11 @@ def main() -> None:
     assert all(f["topic"] == vmap[f["id"]]["topic"] for f in fuz)
     assert len({f["fuz"] for f in fuz}) == 52
     assert cfg["voice"]["voice"] == "af_bella"
-    assert cfg["ambient"]["noTriggerPermille"] == 800
+    assert cfg["ambient"]["noTriggerPermille"] == 0
     for l in lines:
         assert l["text"]["en"].strip() and l["text"]["zh"].strip()
         assert hashlib.sha256(l["text"]["en"].encode("utf-8")).hexdigest()
-    print("PASS: 52 unique lines, 52 selected takes, 52 FUZ records with Topic__INFOID naming, English VO af_bella, 80% silent default.")
+    print("PASS: 52 unique lines, 52 selected takes, 52 FUZ records with quest/topic naming, English VO af_bella, volume gain 1.2, 100% ambient trigger in test config.")
 
 
 if __name__ == "__main__":

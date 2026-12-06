@@ -8,7 +8,7 @@
       "scene": "intro",
       "text": {
         "en": "I'm Posy, from one of Valenwood's old-fashioned tribes. Auri's my sister. She can recite the whole Pact; I can be out the window before she finishes.",
-        "zh": "我叫珀西，瓦伦伍德一个老派部落出来的。阿瑞是我姐姐。她能背一整套盟约，我能在她背完之前翻出窗去。"
+        "zh": "我叫珀西，瓦伦伍德一个老派部落出来的。奥璃是我姐姐。她能背一整套盟约，我能在她背完之前翻出窗去。"
       },
       "infoId": "0x0820",
       "flags": [
@@ -36,7 +36,7 @@
       "scene": "intro",
       "text": {
         "en": "Heard the taverns in Skyrim were lively, so I slipped away to see. Nobody back home knows—not even Auri. Keep it to yourself.",
-        "zh": "听说天际的酒馆热闹，我就溜来玩了。没跟族里说，阿瑞也不知道——你先替我保个密。"
+        "zh": "听说天际的酒馆热闹，我就溜来玩了。没跟族里说，奥璃也不知道——你先替我保个密。"
       },
       "infoId": "0x0822",
       "flags": [
@@ -193,7 +193,7 @@
       "index": 4,
       "text": {
         "en": "If there are roasted apples, two portions—one for me, one to make Auri scowl.",
-        "zh": "要是有烤苹果，我要两份——一份替阿瑞生气。"
+        "zh": "要是有烤苹果，我要两份——一份替奥璃生气。"
       },
       "weight": 0.1,
       "infoId": "0x0834",
@@ -433,7 +433,7 @@
       "index": 1,
       "text": {
         "en": "Auri always told me to keep back from the fire, then saved me the warmest spot every time.",
-        "zh": "以前阿瑞老叫我离火远点，可她每次都把最暖的地方留给我。"
+        "zh": "以前奥璃老叫我离火远点，可她每次都把最暖的地方留给我。"
       },
       "weight": 0.25,
       "infoId": "0x0840",
@@ -553,7 +553,7 @@
       "index": 2,
       "text": {
         "en": "Once I hid so well even Auri couldn't find me—until a squirrel spoke for me. Fine, I yelled first.",
-        "zh": "有回我藏得连阿瑞都没找着，直到一只松鼠替我开了口——好吧，是我先叫的。"
+        "zh": "有回我藏得连奥璃都没找着，直到一只松鼠替我开了口——好吧，是我先叫的。"
       },
       "weight": 0.2,
       "infoId": "0x0846",
@@ -773,7 +773,7 @@
       "index": 3,
       "text": {
         "en": "I complain Auri talks too much, but right now I'd give anything to hear 'About time you came back.'",
-        "zh": "白天嫌阿瑞话多，这会儿倒想听她说一句‘你怎么才回来’。"
+        "zh": "白天嫌奥璃话多，这会儿倒想听她说一句‘你怎么才回来’。"
       },
       "weight": 0.15,
       "infoId": "0x0851",
@@ -993,7 +993,7 @@
       "index": 4,
       "text": {
         "en": "Auri can crouch in silence for hours. I'm simply not competing with that.",
-        "zh": "阿瑞能一声不吭蹲半天，我是不想跟她比。"
+        "zh": "奥璃能一声不吭蹲半天，我是不想跟她比。"
       },
       "weight": 0.1,
       "infoId": "0x085C",

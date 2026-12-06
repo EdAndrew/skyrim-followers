@@ -20,8 +20,11 @@ def load_pair(config_path, lines_path):
 def merge_spec(spec, config, lines):
     spec = json.loads(json.dumps(spec))  # deep copy
     spec.setdefault("globals", [])
+    spec.setdefault("voiceTypes", [])
     spec.setdefault("quests", [])
     spec.setdefault("topics", [])
+    if "voiceType" in config:
+        spec["voiceTypes"].append(config["voiceType"])
 
     for edid, g in config["globals"].items():
         spec["globals"].append({"edid": edid, "id": g["id"], "type": g["type"], "value": g["value"]})
@@ -47,7 +50,7 @@ def merge_spec(spec, config, lines):
             {"name": "LocTypeCity", "form": "0x00013168"},
             {"name": "LocTypeTown", "form": "0x00013166"},
             {"name": "LocTypeDungeon", "form": "0x000130DB"},
-            {"name": "Posy", "form": ownref("0x803")},
+            {"name": "Posy", "form": ownref("0x806")},
         ] + [
             {"name": "PSY_v02_Topic_" + s, "form": ownref(meta["id"])}
             for s, meta in config["sceneTopics"].items()

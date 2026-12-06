@@ -224,7 +224,7 @@ class Spec:
         self.own_index = len(self.masters)
         self.light = spec.get("light", True)
         self.ids = {}
-        for coll in ("globals", "factions", "books", "quests", "packages",
+        for coll in ("globals", "voiceTypes", "factions", "books", "quests", "packages",
                      "npcs", "combatStyles", "relationships", "outfits",
                      "colorForms", "placements"):
             for x in spec.get(coll, []):
@@ -332,6 +332,13 @@ def build(raw_spec, lang):
         Counter.records += 1
     if globs:
         out += group("GLOB", 0, globs)
+    voices = b""
+    for vt in s.get("voiceTypes", []):
+        body = sub("EDID", zstr(vt["edid"])) + sub("DNAM", bytes([int(vt.get("flags", 0))]))
+        voices += record("VTYP", spec.fid(vt["edid"]), body)
+        Counter.records += 1
+    if voices:
+        out += group("VTYP", 0, voices)
     facts = b""
     for f in s.get("factions", []):
         body = sub("EDID", zstr(f["edid"]))

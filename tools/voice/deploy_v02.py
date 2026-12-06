@@ -32,6 +32,8 @@ def main() -> None:
     ap.add_argument("--fuz", default="voice-work/fuz")
     ap.add_argument("--scripts", default="build/scripts")
     ap.add_argument("--mod", required=True)
+    ap.add_argument("--voice-type", default="FemaleYoungEager",
+                    help="VoiceType folder name used by the NPC VTCK record")
     a = ap.parse_args()
 
     build, mod = Path(a.build), Path(a.mod)
@@ -49,7 +51,7 @@ def main() -> None:
     if (build / "SEQ").is_dir():
         copy_tree(build / "SEQ", mod / "SEQ")
     if Path(a.fuz).is_dir():
-        fuzdir = mod / "Sound" / "Voice" / "PSY_Posy.esp" / "FemaleYoungEager"
+        fuzdir = mod / "Sound" / "Voice" / "PSY_Posy.esp" / a.voice_type
         fuzdir.mkdir(parents=True, exist_ok=True)
         for old in fuzdir.glob("*.fuz"):
             old.unlink()

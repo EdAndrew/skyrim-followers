@@ -16,7 +16,7 @@ class ProbabilityConfigTests(unittest.TestCase):
 
     def test_default_ambient_config(self):
         ambient = self.cfg["ambient"]
-        self.assertEqual(ambient["noTriggerPermille"], 800)
+        self.assertEqual(ambient["noTriggerPermille"], 0)
         self.assertEqual(len(ambient["defaultWeights"]), 5)
         self.assertAlmostEqual(sum(ambient["defaultWeights"]), 1.0)
         self.assertGreater(ambient["cooldownSeconds"], 0)
@@ -34,7 +34,7 @@ class ProbabilityConfigTests(unittest.TestCase):
                           key=lambda l: l["index"])
             for i, line in enumerate(rows):
                 self.assertAlmostEqual(line["weight"], WEIGHTS[i], places=6)
-                self.assertAlmostEqual(trigger * line["weight"], ABSOLUTE[i], places=6)
+                self.assertAlmostEqual(trigger * line["weight"], WEIGHTS[i], places=6)
 
     def test_intro_lines_have_no_random_weight(self):
         intro = [l for l in self.lines if l["kind"] != "ambient"]

@@ -7,9 +7,14 @@
     "speed": 1.0,
     "sample_rate": 24000
   },
+  "voiceType": {
+    "edid": "PSY_v02_PosyVoice",
+    "id": "0x80D",
+    "flags": 2
+  },
   "ambient": {
-    "noTriggerPermille": 800,
-    "cooldownSeconds": 75,
+    "noTriggerPermille": 0,
+    "cooldownSeconds": 15,
     "defaultWeights": [
       0.3,
       0.25,

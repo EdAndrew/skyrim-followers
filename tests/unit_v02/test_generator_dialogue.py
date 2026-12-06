@@ -32,7 +32,7 @@ class GeneratorDialogueTests(unittest.TestCase):
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 16)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 52)
         self.assertEqual(len(records_by_sig(self.records, "DLBR")), 1)
-        self.assertEqual(len(records_by_sig(self.records, "VTYP")), 0)
+        self.assertEqual(len(records_by_sig(self.records, "VTYP")), 1)
 
     def test_seq_generated(self):
         seq = self.tmp / "main/SEQ/PSY_Posy.seq"

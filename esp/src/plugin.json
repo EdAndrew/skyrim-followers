@@ -89,7 +89,7 @@
       "id": "0x803",
       "name": { "en": "Posy", "zh": "珀西" },
       "shortName": { "en": "Posy", "zh": "珀西" },
-      "voiceType": "Skyrim.esm|0x00013ADC",
+      "voiceType": "PSY_v02_PosyVoice",
       "race": "Skyrim.esm|0x00013749",
       "class": "Skyrim.esm|0x00013181",
       "combatStyle": "PSY_RangerStyle",

@@ -1,0 +1,50 @@
+{
+  "NFF_YES": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x00290EB3",
+    "fuz": "nwsFollowe_nwsFC_Shared_00290EB3_1.fuz"
+  },
+  "NFF_ALLRIGHT": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x00290EB8",
+    "fuz": "nwsFollowe_nwsFC_Shared_00290EB8_1.fuz"
+  },
+  "NFF_IFYOUSAY": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x00290EBC",
+    "fuz": "nwsFollowe_nwsFC_Shared_00290EBC_1.fuz"
+  },
+  "NFF_REALLY": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x002BD7B7",
+    "fuz": "nwsFollowe_nwsFC_Shared_002BD7B7_1.fuz"
+  },
+  "NFF_LOOKAT": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x003192ED",
+    "fuz": "nwsFollowe_nwsFC_Shared_003192ED_1.fuz"
+  },
+  "NFF_EXCELLENT": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x00325906",
+    "fuz": "nwsFollowe_nwsFC_Shared_00325906_1.fuz"
+  },
+  "NFF_CONGRATS": {
+    "source": "nwsFollowerFramework.esp",
+    "topic": "nwsFC_Shared",
+    "infoId": "0x0032590A",
+    "fuz": "nwsFollowe_nwsFC_Shared_0032590A_1.fuz"
+  },
+  "SW_JOIN_YES": {
+    "source": "SkyrimWarband.esp",
+    "topic": "SW_JoinTopic",
+    "infoId": "0x001000A02",
+    "fuz": "SW_Dialogu_SW_JoinTopic_0001000A02_1.fuz"
+  }
+}

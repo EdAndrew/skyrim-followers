@@ -42,7 +42,7 @@ class GeneratorDialogueTests(unittest.TestCase):
     def test_info_formids_and_voice_map(self):
         line_ids = {l["id"] for l in load_json("dialogue/v0.2/lines.json")["lines"]}
         self.assertEqual(set(self.vmap), line_ids)
-        self.assertEqual(len({v["fuz"] for v in self.vmap.values()}), 52)
+        self.assertEqual(len({v["fuz"] for v in self.vmap.values()}), 56)
         for line_id, meta in self.vmap.items():
             local = int(meta["infoId"], 16) & 0xFFFFFF
             self.assertIn(local, self.infos, line_id)
@@ -64,6 +64,13 @@ class GeneratorDialogueTests(unittest.TestCase):
         self.assertEqual([u32(v) for v in self.infos[0x823]["subs"]["TCLT"]],
                          [0x07000811, 0x07000812])
         self.assertNotIn("invisibleContinue", self._flags(self.infos[0x823]))
+
+    def test_ambient_topics_are_shared_info(self):
+        topics = [r for r in records_by_sig(self.records, "DIAL")
+                  if zstr(r["subs"]["EDID"][0]).startswith("PSY_v02_Ambient_")]
+        self.assertEqual(len(topics), 9)
+        for topic in topics:
+            self.assertEqual(topic["subs"]["SNAM"][0], b"IDAT")
 
     def test_choice_topics_have_prompts(self):
         choice_topics = [r for r in records_by_sig(self.records, "DIAL")
@@ -92,19 +99,20 @@ class GeneratorDialogueTests(unittest.TestCase):
 
     def test_follower_options_restored_for_posy(self):
         expected = {
-            0x870: b"TIF__000D8DDF",
-            0x871: b"DLC2_TIF__02038B46",
-            0x872: b"DLC2_TIF__02038B45",
-            0x873: b"TIF__0005C826",
+            0x870: b"TIF__PSY_Follow",
+            0x871: b"TIF__PSY_Wait",
+            0x872: b"TIF__PSY_Lead",
+            0x873: b"TIF__PSY_Dismiss",
         }
         for local, script in expected.items():
             info = self.infos[local]
             vmad = b"".join(info["subs"].get("VMAD", []))
             self.assertIn(script, vmad, hex(local))
-            self.assertIn((0x000750BA).to_bytes(4, "little"), vmad, hex(local))
             conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
             self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803 for c in conds), hex(local))
-            self.assertTrue(any(c["func"] == 71 for c in conds), hex(local))
+            self.assertTrue(any(c["func"] == 453 for c in conds), hex(local))
+        vmad = b"".join(self.infos[0x870]["subs"].get("VMAD", []))
+        self.assertIn(b"pDialogueFollower", vmad)
         vmad = b"".join(self.infos[0x873]["subs"].get("VMAD", []))
         self.assertIn(b"DismissedFollowerFaction", vmad)
         self.assertIn((0x0005C84C).to_bytes(4, "little"), vmad)

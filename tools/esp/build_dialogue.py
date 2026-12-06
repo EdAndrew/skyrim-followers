@@ -147,21 +147,21 @@ def merge_spec(spec, config, lines):
     # so DialogueFollowerScript still handles recruit/wait/follow/dismiss.
     follower_branch = {"edid": "PSY_v02_FollowerBranch", "id": "0x912"}
     for opt in config.get("followerOptions", []):
-        props = [{"name": opt["property"], "form": "Skyrim.esm|0x000750BA"}]
-        if opt["script"] == "TIF__0005C826":
+        props = []
+        if opt["script"] == "TIF__PSY_Follow":
+            props.append({"name": "pDialogueFollower", "form": "Skyrim.esm|0x000750BA"})
+        elif opt["script"] == "TIF__PSY_Dismiss":
             props.append({"name": "DismissedFollowerFaction", "form": "Skyrim.esm|0x0005C84C"})
+            props.append({"name": "CurrentFollowerFaction", "form": "Skyrim.esm|0x0005C84E"})
         row = {
             "key": opt["edid"], "id": opt["infoId"], "text": opt["text"],
             "scriptName": opt["script"], "scriptProperties": props,
             "conditions": [
                 {"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1},
-                {"func": "GetInFaction", "form": opt["condition"]["faction"],
-                 "op": "==", "value": opt["condition"]["value"]},
+                {"func": opt["condition"]["func"], "op": "==",
+                 "value": opt["condition"]["value"]},
             ],
         }
-        if opt["edid"] == "PSY_v02_FollowMe":
-            row["conditions"].append(
-                {"func": "GetInFaction", "form": "Skyrim.esm|0x0005C84E", "op": "==", "value": 0})
         topic = {
             "edid": opt["edid"], "id": opt["id"], "kind": "custom",
             "quest": qname, "prompt": opt["prompt"], "priority": 50,
@@ -179,7 +179,8 @@ def merge_spec(spec, config, lines):
         rows = [l for l in ambient if l["scene"] == scene]
         assert len(rows) == 5, (scene, len(rows))
         spec["topics"].append({
-            "edid": "PSY_v02_Ambient_" + scene, "id": meta["id"], "kind": "idle",
+            "edid": "PSY_v02_Ambient_" + scene, "id": meta["id"],
+            "kind": meta.get("kind", "idle"),
             "quest": qname, "priority": 50,
             "responses": [response(l, key=l["id"]) for l in rows],
         })

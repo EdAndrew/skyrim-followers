@@ -53,12 +53,12 @@ class DeployLayoutTests(unittest.TestCase):
                 "--mod", str(mod),
             ], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("FUZ copied: 52", result.stdout)
+            self.assertIn("FUZ copied: 56", result.stdout)
 
             self.assertTrue((mod / "PSY_Posy.esp").is_file())
             self.assertTrue((mod / "SEQ/PSY_Posy.seq").is_file())
             self.assertEqual(len(list((mod / "Strings").glob("*"))), 27)
-            self.assertEqual(len(list(voice_dir.glob("*.fuz"))), 52)
+            self.assertEqual(len(list(voice_dir.glob("*.fuz"))), 56)
             self.assertFalse((voice_dir / "STALE.fuz").exists())
             self.assertEqual(len(list((mod / "Scripts").glob("*.pex"))), 3)
 

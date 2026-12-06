@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "source": "v0.2 follower framework basic VO",
+  "lines": [
+    {
+      "id": "NFF_YES",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x00290EB3",
+      "text": {
+        "en": "Yes?",
+        "zh": "什么事？"
+      }
+    },
+    {
+      "id": "NFF_ALLRIGHT",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x00290EB8",
+      "text": {
+        "en": "All right, then.",
+        "zh": "那好吧。"
+      }
+    },
+    {
+      "id": "NFF_IFYOUSAY",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x00290EBC",
+      "text": {
+        "en": "Well... if you say so.",
+        "zh": "好吧……既然你这么说。"
+      }
+    },
+    {
+      "id": "NFF_REALLY",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x002BD7B7",
+      "text": {
+        "en": "Really?",
+        "zh": "真的吗？"
+      }
+    },
+    {
+      "id": "NFF_LOOKAT",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x003192ED",
+      "text": {
+        "en": "Would you look at that!",
+        "zh": "你看看那个！"
+      }
+    },
+    {
+      "id": "NFF_EXCELLENT",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x00325906",
+      "text": {
+        "en": "Excellent!",
+        "zh": "太好了！"
+      }
+    },
+    {
+      "id": "NFF_CONGRATS",
+      "kind": "support",
+      "source": "nwsFollowerFramework.esp",
+      "topic": "nwsFC_Shared",
+      "infoId": "0x0032590A",
+      "text": {
+        "en": "Congratulations.",
+        "zh": "恭喜。"
+      }
+    },
+    {
+      "id": "SW_JOIN_YES",
+      "kind": "support",
+      "source": "SkyrimWarband.esp",
+      "topic": "SW_JoinTopic",
+      "infoId": "0x001000A02",
+      "text": {
+        "en": "I'm with you. Put me where you need me.",
+        "zh": "我跟你走。把我放到你需要的地方。"
+      }
+    }
+  ]
+}

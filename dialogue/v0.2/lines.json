@@ -1005,6 +1005,42 @@
           "value": 4
         }
       ]
+    },
+    {
+      "id": "FOLLOW_AGREE",
+      "kind": "follower",
+      "text": {
+        "en": "Lead the way.",
+        "zh": "带路吧。"
+      },
+      "infoId": "0x0870"
+    },
+    {
+      "id": "WAIT_AGREE",
+      "kind": "follower",
+      "text": {
+        "en": "I'll stay put.",
+        "zh": "我就待在这儿。"
+      },
+      "infoId": "0x0871"
+    },
+    {
+      "id": "LEAD_AGREE",
+      "kind": "follower",
+      "text": {
+        "en": "Right behind you.",
+        "zh": "我跟在你后面。"
+      },
+      "infoId": "0x0872"
+    },
+    {
+      "id": "DISMISS_AGREE",
+      "kind": "follower",
+      "text": {
+        "en": "As you wish.",
+        "zh": "如你所愿。"
+      },
+      "infoId": "0x0873"
     }
   ]
 }

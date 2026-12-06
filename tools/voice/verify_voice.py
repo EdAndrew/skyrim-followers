@@ -21,20 +21,20 @@ def main() -> None:
     selected = json.loads(Path(a.selected).read_text(encoding="utf-8"))
     fuz = json.loads(Path(a.fuz_manifest).read_text(encoding="utf-8"))["lines"]
 
-    assert len(lines) == 52, len(lines)
-    assert len({l["id"] for l in lines}) == 52
-    assert len({l["infoId"] for l in lines}) == 52
+    assert len(lines) == 56, len(lines)
+    assert len({l["id"] for l in lines}) == 56
+    assert len({l["infoId"] for l in lines}) == 56
     assert set(selected) == {l["id"] for l in lines}
     assert [f["id"] for f in fuz] == [l["id"] for l in lines]
     assert all(f["fuz"] == vmap[f["id"]]["fuz"] for f in fuz)
     assert all(f["topic"] == vmap[f["id"]]["topic"] for f in fuz)
-    assert len({f["fuz"] for f in fuz}) == 52
+    assert len({f["fuz"] for f in fuz}) == 56
     assert cfg["voice"]["voice"] == "af_bella"
     assert cfg["ambient"]["noTriggerPermille"] == 0
     for l in lines:
         assert l["text"]["en"].strip() and l["text"]["zh"].strip()
         assert hashlib.sha256(l["text"]["en"].encode("utf-8")).hexdigest()
-    print("PASS: 52 unique lines, 52 selected takes, 52 FUZ records with quest/topic naming, English VO af_bella, volume gain 1.2, 100% ambient trigger in test config.")
+    print("PASS: 56 unique lines, 56 selected takes, 56 FUZ records, English VO af_bella, volume gain 1.2, 100% ambient trigger in test config.")
 
 
 if __name__ == "__main__":

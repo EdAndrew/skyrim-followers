@@ -258,5 +258,25 @@
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x085C",
     "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000085C_1.fuz"
+  },
+  "FOLLOW_AGREE": {
+    "topic": "PSY_v02_FollowMe",
+    "infoId": "0x0870",
+    "fuz": "PSY_v02_Di_PSY_v02_FollowM_00000870_1.fuz"
+  },
+  "WAIT_AGREE": {
+    "topic": "PSY_v02_WaitHere",
+    "infoId": "0x0871",
+    "fuz": "PSY_v02_Di_PSY_v02_WaitHer_00000871_1.fuz"
+  },
+  "LEAD_AGREE": {
+    "topic": "PSY_v02_LeadWay",
+    "infoId": "0x0872",
+    "fuz": "PSY_v02_Di_PSY_v02_LeadWay_00000872_1.fuz"
+  },
+  "DISMISS_AGREE": {
+    "topic": "PSY_v02_Dismiss",
+    "infoId": "0x0873",
+    "fuz": "PSY_v02_Di_PSY_v02_Dismiss_00000873_1.fuz"
   }
 }

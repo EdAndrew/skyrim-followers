@@ -2,6 +2,7 @@
 """Deploy v0.2 ESP, SEQ, STRINGS, FUZ and compiled scripts to an MO2 mod."""
 import argparse
 import hashlib
+import json
 import shutil
 from pathlib import Path
 
@@ -34,6 +35,8 @@ def main() -> None:
     ap.add_argument("--mod", required=True)
     ap.add_argument("--voice-type", default="FemaleYoungEager",
                     help="VoiceType folder name used by the NPC VTCK record")
+    ap.add_argument("--support-fuz", help="optional folder of extra framework VO FUZ files")
+    ap.add_argument("--support-map", default="dialogue/v0.2/support_voice_files.json")
     a = ap.parse_args()
 
     build, mod = Path(a.build), Path(a.mod)
@@ -58,6 +61,18 @@ def main() -> None:
         for f in sorted(Path(a.fuz).glob("*.fuz")):
             shutil.copy2(f, fuzdir / f.name)
         print(f"FUZ copied: {len(list(fuzdir.glob('*.fuz')))}")
+    if a.support_fuz and Path(a.support_fuz).is_dir():
+        support_map = json.loads(Path(a.support_map).read_text(encoding="utf-8"))
+        copied = 0
+        for meta in support_map.values():
+            src = Path(a.support_fuz) / meta["fuz"]
+            if not src.is_file():
+                raise SystemExit(f"missing support FUZ: {src}")
+            dst_dir = mod / "Sound" / "Voice" / meta["source"] / a.voice_type
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst_dir / meta["fuz"])
+            copied += 1
+        print(f"support FUZ copied: {copied}")
     if Path(a.scripts).is_dir():
         copy_tree(Path(a.scripts), mod / "Scripts")
     print(f"deployed: {mod}")

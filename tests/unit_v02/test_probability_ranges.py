@@ -37,7 +37,7 @@ class ProbabilityConfigTests(unittest.TestCase):
                 self.assertAlmostEqual(trigger * line["weight"], WEIGHTS[i], places=6)
 
     def test_intro_lines_have_no_random_weight(self):
-        intro = [l for l in self.lines if l["kind"] != "ambient"]
+        intro = [l for l in self.lines if l["kind"] in ("intro", "choice")]
         self.assertEqual(len(intro), 7)
         self.assertTrue(all("weight" not in l for l in intro))
 

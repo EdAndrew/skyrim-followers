@@ -97,7 +97,7 @@
       "edid": "PSY_v02_FollowMe",
       "id": "0x860",
       "infoId": "0x870",
-      "script": "TIF__000D8DDF",
+      "script": "TIF__PSY_Follow",
       "prompt": {
         "en": "Follow me.",
         "zh": "跟着我，我需要你的帮助。"
@@ -107,8 +107,8 @@
         "zh": "带路吧。"
       },
       "condition": {
-        "faction": "Skyrim.esm|0x0005C84D",
-        "value": 1
+        "func": "GetPlayerTeammate",
+        "value": 0
       },
       "property": "pDialogueFollower"
     },
@@ -116,7 +116,7 @@
       "edid": "PSY_v02_WaitHere",
       "id": "0x861",
       "infoId": "0x871",
-      "script": "DLC2_TIF__02038B46",
+      "script": "TIF__PSY_Wait",
       "prompt": {
         "en": "Wait here.",
         "zh": "在这里等着。"
@@ -126,7 +126,7 @@
         "zh": "我就待在这儿。"
       },
       "condition": {
-        "faction": "Skyrim.esm|0x0005C84E",
+        "func": "GetPlayerTeammate",
         "value": 1
       },
       "property": "DialogueFollower"
@@ -135,7 +135,7 @@
       "edid": "PSY_v02_LeadWay",
       "id": "0x862",
       "infoId": "0x872",
-      "script": "DLC2_TIF__02038B45",
+      "script": "TIF__PSY_Lead",
       "prompt": {
         "en": "Lead the way.",
         "zh": "带路吧。"
@@ -145,7 +145,7 @@
         "zh": "我跟在你后面。"
       },
       "condition": {
-        "faction": "Skyrim.esm|0x0005C84E",
+        "func": "GetPlayerTeammate",
         "value": 1
       },
       "property": "DialogueFollower"
@@ -154,7 +154,7 @@
       "edid": "PSY_v02_Dismiss",
       "id": "0x863",
       "infoId": "0x873",
-      "script": "TIF__0005C826",
+      "script": "TIF__PSY_Dismiss",
       "prompt": {
         "en": "We should part ways.",
         "zh": "我们暂且分开吧。"
@@ -164,7 +164,7 @@
         "zh": "如你所愿。"
       },
       "condition": {
-        "faction": "Skyrim.esm|0x0005C84E",
+        "func": "GetPlayerTeammate",
         "value": 1
       },
       "property": "pDialogueFollower"
@@ -173,39 +173,39 @@
   "sceneTopics": {
     "tavern": {
       "id": "0x0814",
-      "kind": "idle"
+      "kind": "shared"
     },
     "combat_start": {
       "id": "0x0815",
-      "kind": "idle"
+      "kind": "shared"
     },
     "combat_victory": {
       "id": "0x0816",
-      "kind": "idle"
+      "kind": "shared"
     },
     "campfire": {
       "id": "0x0817",
-      "kind": "idle"
+      "kind": "shared"
     },
     "wilderness": {
       "id": "0x0818",
-      "kind": "idle"
+      "kind": "shared"
     },
     "town": {
       "id": "0x0819",
-      "kind": "idle"
+      "kind": "shared"
     },
     "night": {
       "id": "0x081A",
-      "kind": "idle"
+      "kind": "shared"
     },
     "follow_travel": {
       "id": "0x081B",
-      "kind": "idle"
+      "kind": "shared"
     },
     "sneak": {
       "id": "0x081C",
-      "kind": "idle"
+      "kind": "shared"
     }
   }
 }

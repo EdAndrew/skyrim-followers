@@ -26,7 +26,8 @@ LANG_CODES = {"en": "english", "zh": "chinese", "fr": "french", "de": "german", 
               "pl": "polish", "ru": "russian", "es": "spanish"}
 # Condition function indices verified against CK output (specimens: CK test plugin, Skyrim.esm INFO conditions).
 # Add others only after checking a specimen (scripts/esp_dump.py --raw, uint16 at CTDA offset 8).
-FUNCS = {"GetInFaction": 71, "GetFactionRank": 73, "GetGlobalValue": 74, "GetRandomPercent": 77,
+FUNCS = {"GetInFaction": 71, "GetIsID": 72, "GetFactionRank": 73, "GetGlobalValue": 74,
+         "GetRandomPercent": 77,
          "GetPlayerTeammate": 453,   # 453 verified in My Home Is Your Home.esp (SE CK)
          "HasKeyword": 560}          # 560 verified in Skyrim.esm: all 625 INFO conditions on ActorTypeNPC (0x013794) and all 6 on ActorTypeAnimal (0x013798) use it
 INFO_FLAGS = {"goodbye": 0x1, "random": 0x2, "sayOnce": 0x4, "randomEnd": 0x20, "invisibleContinue": 0x40}
@@ -483,20 +484,25 @@ def build(raw_spec, lang):
             body += sub("PNAM", struct.pack("<I", previous))   # chain = response order
             previous = info_id
             body += sub("CNAM", b"\0")
-            if "linkTo" in r:   # TCLT: topic that follows this response (with invisibleContinue it plays without player input)
-                body += sub("TCLT", struct.pack("<I", spec.fid(r["linkTo"])))
+            for link in (r.get("linkTo") if isinstance(r.get("linkTo"), list) else ([r["linkTo"]] if "linkTo" in r else [])):
+                # TCLT: follow-up topic. Multiple links are how CK presents a set of choices.
+                body += sub("TCLT", struct.pack("<I", spec.fid(link)))
             body += sub("TRDT", struct.pack("<II4sB3sIB3s", 0, 50, bytes(4), 1, bytes(3), 0, 1, bytes(3)))
             body += sub("NAM1", text("ilstrings", r["text"]))
             body += sub("NAM2", b"\0") + sub("NAM3", b"\0")
             for c in r.get("conditions", []):
                 body += ctda(spec, c)
+            if r.get("rnam"):
+                body += sub("RNAM", text("strings", r["rnam"]))
+            if r.get("twat"):
+                body += sub("TWAT", struct.pack("<I", spec.fid(r["twat"])))
             infos += record("INFO", info_id, body)
             Counter.records += 1
         kind = t.get("kind", "custom")
         category, subtype, snam = TOPIC_KINDS[kind]
         tid, qid = spec.fid(t["edid"]), spec.fid(t["quest"])
         body = sub("EDID", zstr(t["edid"]))
-        if kind == "custom":
+        if kind == "custom" and t.get("prompt"):
             body += sub("FULL", text("strings", t["prompt"]))
         body += sub("PNAM", struct.pack("<f", float(t.get("priority", 50))))
         if kind == "custom":

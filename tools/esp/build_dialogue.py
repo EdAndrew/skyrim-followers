@@ -58,12 +58,12 @@ def merge_spec(spec, config, lines):
     ambient = [l for l in lines if l["kind"] == "ambient"]
     intro = {l["id"]: l for l in lines if l["kind"] != "ambient"}
 
-    def response(line, key=None, extra_conditions=None, topic_edid=None, topic_conditions=None):
+    def response(line, key=None, extra_conditions=None, topic_edid=None, topic_conditions=None, rnam=None):
         r = {"key": key or line["id"], "id": line["infoId"], "text": line["text"]}
         if line.get("voice", {}).get("file"):
             r["voiceFile"] = line["voice"]["file"]
         if line.get("flags"):
-            r["flags"] = line["flags"]
+            r["flags"] = list(line["flags"])
         if line.get("linkTo"):
             r["linkTo"] = f"INFO:{topic_edid}:{line['linkTo']}"
         if line.get("actions"):
@@ -73,43 +73,65 @@ def merge_spec(spec, config, lines):
                 {"name": a["global"], "form": ownref(config["globals"][a["global"]]["id"])}
                 for a in line["actions"] if a.get("type") == "SetGlobal"
             ]
+        if rnam:
+            r["rnam"] = rnam
         # build_esp.py writes CTDA from INFO conditions; DIAL-level conditions
-        # are metadata only. Merge topic conditions into every response so the
-        # game actually enforces the IntroState gate.
-        conds = list(topic_conditions or [])
+        # are metadata only. Every INFO must be scoped to Posy or it leaks to
+        # every NPC with the same voice type.
+        conds = [{"func": "GetIsID", "form": "PSY_Posy", "op": "==", "value": 1}]
+        conds += list(topic_conditions or [])
         conds += list(line.get("conditions", []))
         if extra_conditions:
             conds += extra_conditions
-        if conds:
-            r["conditions"] = conds
+        r["conditions"] = conds
         return r
 
+    branch = {"edid": "PSY_v02_IntroBranch", "id": "0x910"}
     not_allowed = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "!=", "value": 1}]
     declined = [{"func": "GetGlobalValue", "form": "PSY_v02_IntroState", "op": "==", "value": 2}]
+    choice_topics = ["PSY_v02_IntroYes", "PSY_v02_IntroNo"]
 
-    # Intro hello: state != 1, first four INFOs chained
+    def intro_chain():
+        rows = []
+        for i in range(1, 5):
+            line = intro[f"INTRO_0{i}"]
+            row = response(line, topic_edid="PSY_v02_IntroAsk", topic_conditions=not_allowed)
+            if i < 4:
+                row["flags"] = ["invisibleContinue"]
+                row["linkTo"] = f"INFO:PSY_v02_IntroAsk:INTRO_0{i + 1}"
+            else:
+                # NPC question: TCLT links to linked choice topics; their INFOs
+                # carry RNAM (player text) and reply text (NPC text).
+                row["flags"] = []
+                row.pop("linkTo", None)
+                row["linkTo"] = choice_topics
+            rows.append(row)
+        return rows
+
+    # Single entry topic: player prompt -> NPC introduction -> linked choices.
     spec["topics"].append({
-        "edid": "PSY_v02_IntroHello", "id": config["topics"]["PSY_v02_IntroHello"]["id"],
-        "kind": "hello", "quest": qname, "priority": 95,
-        "conditions": not_allowed,
-        "responses": [response(intro[f"INTRO_0{i}"], topic_edid="PSY_v02_IntroHello",
-                               topic_conditions=not_allowed) for i in range(1, 5)],
+        "edid": "PSY_v02_IntroAsk", "id": config["topics"]["PSY_v02_IntroHello"]["id"],
+        "kind": "custom", "quest": qname,
+        "prompt": config["topics"]["PSY_v02_IntroHello"]["prompt"], "priority": 60,
+        "branch": branch, "responses": intro_chain(),
     })
-    # Reask hello: state == 2
+    # Declined state: re-entry topic with same linked choice set.
+    reask = response(intro["INTRO_REASK"], topic_conditions=declined)
+    reask["flags"] = []
+    reask["linkTo"] = choice_topics
     spec["topics"].append({
         "edid": "PSY_v02_IntroReask", "id": config["topics"]["PSY_v02_IntroReask"]["id"],
-        "kind": "hello", "quest": qname, "priority": 94,
-        "conditions": declined,
-        "responses": [response(intro["INTRO_REASK"], topic_conditions=declined)],
+        "kind": "custom", "quest": qname,
+        "prompt": config["topics"]["PSY_v02_IntroReask"]["prompt"], "priority": 59,
+        "branchRef": branch["edid"], "responses": [reask],
     })
-    # Player choice topics: also hide once the player has allowed.
-    for lid, edid, tid in (("INTRO_ACCEPT", "PSY_v02_IntroYes", "0x811"),
-                           ("INTRO_DECLINE", "PSY_v02_IntroNo", "0x812")):
+    # Linked choice topics: no FULL prompt; RNAM is the player option.
+    for lid, edid in (("INTRO_ACCEPT", "PSY_v02_IntroYes"), ("INTRO_DECLINE", "PSY_v02_IntroNo")):
+        choice = response(intro[lid], topic_conditions=not_allowed)
         spec["topics"].append({
             "edid": edid, "id": config["topics"][edid]["id"], "kind": "custom",
             "quest": qname, "prompt": intro[lid]["prompt"], "priority": 50,
-            "branch": {"edid": edid + "Branch", "id": hex(int(tid, 16) + 0x100)},
-            "responses": [response(intro[lid], topic_conditions=not_allowed)],
+            "branchRef": branch["edid"], "responses": [choice],
         })
 
     # Ambient idle topics: one per scene, five INFOs gated on AmbientLine
@@ -128,17 +150,18 @@ def merge_spec(spec, config, lines):
 
 
 def voice_file_map(config, lines):
-    """FUZ names follow Skyrim's TopicEDID__INFOID_1 convention.
+    """FUZ names follow Skyrim's quest[:10]_dial[:15]_INFOID_1 convention.
 
-    INFO has no editorID in generated records; the engine resolves voice by
-    parent DIAL editorID + local INFO formID. Verified against Sofia Follower.
+    Verified against RovanMarketStall.esp, nwsFollowerFramework.esp, Toccata.esp,
+    Auri, Sofia and FDE Lydia CK-made voice folders.
     """
     intro_topic = {
-        "INTRO_01": "PSY_v02_IntroHello", "INTRO_02": "PSY_v02_IntroHello",
-        "INTRO_03": "PSY_v02_IntroHello", "INTRO_04": "PSY_v02_IntroHello",
+        "INTRO_01": "PSY_v02_IntroAsk", "INTRO_02": "PSY_v02_IntroAsk",
+        "INTRO_03": "PSY_v02_IntroAsk", "INTRO_04": "PSY_v02_IntroAsk",
         "INTRO_REASK": "PSY_v02_IntroReask",
         "INTRO_ACCEPT": "PSY_v02_IntroYes", "INTRO_DECLINE": "PSY_v02_IntroNo",
     }
+    quest_prefix = config["quest"]["edid"][:10]
     result = {}
     for line in lines:
         topic = intro_topic.get(line["id"])
@@ -148,7 +171,7 @@ def voice_file_map(config, lines):
         result[line["id"]] = {
             "topic": topic,
             "infoId": line["infoId"],
-            "fuz": f"{topic}__{local:08X}_1.fuz",
+            "fuz": f"{quest_prefix}_{topic[:15]}_{local:08X}_1.fuz",
         }
     return result
 

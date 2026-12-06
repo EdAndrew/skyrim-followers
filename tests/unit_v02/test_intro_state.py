@@ -52,6 +52,8 @@ class IntroStateTests(unittest.TestCase):
             self.assertTrue(conds, hex(local))
             self.assertTrue(any(c["func"] == GLOB_FUNC and c["param1"] == 0x07000807
                                 for c in conds), hex(local))
+            self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803
+                                for c in conds), hex(local))
 
     def test_reask_condition_written_to_info(self):
         conds = [ctda(v) for v in self.infos[0x826]["subs"].get("CTDA", [])]

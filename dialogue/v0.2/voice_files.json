@@ -1,262 +1,262 @@
 {
   "INTRO_01": {
-    "topic": "PSY_v02_IntroHello",
+    "topic": "PSY_v02_IntroAsk",
     "infoId": "0x0820",
-    "fuz": "PSY_v02_IntroHello__00000820_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000820_1.fuz"
   },
   "INTRO_02": {
-    "topic": "PSY_v02_IntroHello",
+    "topic": "PSY_v02_IntroAsk",
     "infoId": "0x0821",
-    "fuz": "PSY_v02_IntroHello__00000821_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000821_1.fuz"
   },
   "INTRO_03": {
-    "topic": "PSY_v02_IntroHello",
+    "topic": "PSY_v02_IntroAsk",
     "infoId": "0x0822",
-    "fuz": "PSY_v02_IntroHello__00000822_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000822_1.fuz"
   },
   "INTRO_04": {
-    "topic": "PSY_v02_IntroHello",
+    "topic": "PSY_v02_IntroAsk",
     "infoId": "0x0823",
-    "fuz": "PSY_v02_IntroHello__00000823_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroAs_00000823_1.fuz"
   },
   "INTRO_ACCEPT": {
     "topic": "PSY_v02_IntroYes",
     "infoId": "0x0824",
-    "fuz": "PSY_v02_IntroYes__00000824_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroYe_00000824_1.fuz"
   },
   "INTRO_DECLINE": {
     "topic": "PSY_v02_IntroNo",
     "infoId": "0x0825",
-    "fuz": "PSY_v02_IntroNo__00000825_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroNo_00000825_1.fuz"
   },
   "INTRO_REASK": {
     "topic": "PSY_v02_IntroReask",
     "infoId": "0x0826",
-    "fuz": "PSY_v02_IntroReask__00000826_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_IntroRe_00000826_1.fuz"
   },
   "TAVERN_01": {
     "topic": "PSY_v02_Ambient_tavern",
     "infoId": "0x0830",
-    "fuz": "PSY_v02_Ambient_tavern__00000830_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000830_1.fuz"
   },
   "TAVERN_02": {
     "topic": "PSY_v02_Ambient_tavern",
     "infoId": "0x0831",
-    "fuz": "PSY_v02_Ambient_tavern__00000831_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000831_1.fuz"
   },
   "TAVERN_03": {
     "topic": "PSY_v02_Ambient_tavern",
     "infoId": "0x0832",
-    "fuz": "PSY_v02_Ambient_tavern__00000832_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000832_1.fuz"
   },
   "TAVERN_04": {
     "topic": "PSY_v02_Ambient_tavern",
     "infoId": "0x0833",
-    "fuz": "PSY_v02_Ambient_tavern__00000833_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000833_1.fuz"
   },
   "TAVERN_05": {
     "topic": "PSY_v02_Ambient_tavern",
     "infoId": "0x0834",
-    "fuz": "PSY_v02_Ambient_tavern__00000834_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000834_1.fuz"
   },
   "COMBAT_01": {
     "topic": "PSY_v02_Ambient_combat_start",
     "infoId": "0x0835",
-    "fuz": "PSY_v02_Ambient_combat_start__00000835_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000835_1.fuz"
   },
   "COMBAT_02": {
     "topic": "PSY_v02_Ambient_combat_start",
     "infoId": "0x0836",
-    "fuz": "PSY_v02_Ambient_combat_start__00000836_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000836_1.fuz"
   },
   "COMBAT_03": {
     "topic": "PSY_v02_Ambient_combat_start",
     "infoId": "0x0837",
-    "fuz": "PSY_v02_Ambient_combat_start__00000837_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000837_1.fuz"
   },
   "COMBAT_04": {
     "topic": "PSY_v02_Ambient_combat_start",
     "infoId": "0x0838",
-    "fuz": "PSY_v02_Ambient_combat_start__00000838_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000838_1.fuz"
   },
   "COMBAT_05": {
     "topic": "PSY_v02_Ambient_combat_start",
     "infoId": "0x0839",
-    "fuz": "PSY_v02_Ambient_combat_start__00000839_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000839_1.fuz"
   },
   "VICTORY_01": {
     "topic": "PSY_v02_Ambient_combat_victory",
     "infoId": "0x083A",
-    "fuz": "PSY_v02_Ambient_combat_victory__0000083A_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083A_1.fuz"
   },
   "VICTORY_02": {
     "topic": "PSY_v02_Ambient_combat_victory",
     "infoId": "0x083B",
-    "fuz": "PSY_v02_Ambient_combat_victory__0000083B_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083B_1.fuz"
   },
   "VICTORY_03": {
     "topic": "PSY_v02_Ambient_combat_victory",
     "infoId": "0x083C",
-    "fuz": "PSY_v02_Ambient_combat_victory__0000083C_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083C_1.fuz"
   },
   "VICTORY_04": {
     "topic": "PSY_v02_Ambient_combat_victory",
     "infoId": "0x083D",
-    "fuz": "PSY_v02_Ambient_combat_victory__0000083D_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083D_1.fuz"
   },
   "VICTORY_05": {
     "topic": "PSY_v02_Ambient_combat_victory",
     "infoId": "0x083E",
-    "fuz": "PSY_v02_Ambient_combat_victory__0000083E_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083E_1.fuz"
   },
   "CAMP_01": {
     "topic": "PSY_v02_Ambient_campfire",
     "infoId": "0x083F",
-    "fuz": "PSY_v02_Ambient_campfire__0000083F_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000083F_1.fuz"
   },
   "CAMP_02": {
     "topic": "PSY_v02_Ambient_campfire",
     "infoId": "0x0840",
-    "fuz": "PSY_v02_Ambient_campfire__00000840_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000840_1.fuz"
   },
   "CAMP_03": {
     "topic": "PSY_v02_Ambient_campfire",
     "infoId": "0x0841",
-    "fuz": "PSY_v02_Ambient_campfire__00000841_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000841_1.fuz"
   },
   "CAMP_04": {
     "topic": "PSY_v02_Ambient_campfire",
     "infoId": "0x0842",
-    "fuz": "PSY_v02_Ambient_campfire__00000842_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000842_1.fuz"
   },
   "CAMP_05": {
     "topic": "PSY_v02_Ambient_campfire",
     "infoId": "0x0843",
-    "fuz": "PSY_v02_Ambient_campfire__00000843_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000843_1.fuz"
   },
   "WILD_01": {
     "topic": "PSY_v02_Ambient_wilderness",
     "infoId": "0x0844",
-    "fuz": "PSY_v02_Ambient_wilderness__00000844_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000844_1.fuz"
   },
   "WILD_02": {
     "topic": "PSY_v02_Ambient_wilderness",
     "infoId": "0x0845",
-    "fuz": "PSY_v02_Ambient_wilderness__00000845_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000845_1.fuz"
   },
   "WILD_03": {
     "topic": "PSY_v02_Ambient_wilderness",
     "infoId": "0x0846",
-    "fuz": "PSY_v02_Ambient_wilderness__00000846_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000846_1.fuz"
   },
   "WILD_04": {
     "topic": "PSY_v02_Ambient_wilderness",
     "infoId": "0x0847",
-    "fuz": "PSY_v02_Ambient_wilderness__00000847_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000847_1.fuz"
   },
   "WILD_05": {
     "topic": "PSY_v02_Ambient_wilderness",
     "infoId": "0x0848",
-    "fuz": "PSY_v02_Ambient_wilderness__00000848_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000848_1.fuz"
   },
   "TOWN_01": {
     "topic": "PSY_v02_Ambient_town",
     "infoId": "0x0849",
-    "fuz": "PSY_v02_Ambient_town__00000849_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000849_1.fuz"
   },
   "TOWN_02": {
     "topic": "PSY_v02_Ambient_town",
     "infoId": "0x084A",
-    "fuz": "PSY_v02_Ambient_town__0000084A_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084A_1.fuz"
   },
   "TOWN_03": {
     "topic": "PSY_v02_Ambient_town",
     "infoId": "0x084B",
-    "fuz": "PSY_v02_Ambient_town__0000084B_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084B_1.fuz"
   },
   "TOWN_04": {
     "topic": "PSY_v02_Ambient_town",
     "infoId": "0x084C",
-    "fuz": "PSY_v02_Ambient_town__0000084C_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084C_1.fuz"
   },
   "TOWN_05": {
     "topic": "PSY_v02_Ambient_town",
     "infoId": "0x084D",
-    "fuz": "PSY_v02_Ambient_town__0000084D_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084D_1.fuz"
   },
   "NIGHT_01": {
     "topic": "PSY_v02_Ambient_night",
     "infoId": "0x084E",
-    "fuz": "PSY_v02_Ambient_night__0000084E_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084E_1.fuz"
   },
   "NIGHT_02": {
     "topic": "PSY_v02_Ambient_night",
     "infoId": "0x084F",
-    "fuz": "PSY_v02_Ambient_night__0000084F_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000084F_1.fuz"
   },
   "NIGHT_03": {
     "topic": "PSY_v02_Ambient_night",
     "infoId": "0x0850",
-    "fuz": "PSY_v02_Ambient_night__00000850_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000850_1.fuz"
   },
   "NIGHT_04": {
     "topic": "PSY_v02_Ambient_night",
     "infoId": "0x0851",
-    "fuz": "PSY_v02_Ambient_night__00000851_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000851_1.fuz"
   },
   "NIGHT_05": {
     "topic": "PSY_v02_Ambient_night",
     "infoId": "0x0852",
-    "fuz": "PSY_v02_Ambient_night__00000852_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000852_1.fuz"
   },
   "FOLLOW_01": {
     "topic": "PSY_v02_Ambient_follow_travel",
     "infoId": "0x0853",
-    "fuz": "PSY_v02_Ambient_follow_travel__00000853_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000853_1.fuz"
   },
   "FOLLOW_02": {
     "topic": "PSY_v02_Ambient_follow_travel",
     "infoId": "0x0854",
-    "fuz": "PSY_v02_Ambient_follow_travel__00000854_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000854_1.fuz"
   },
   "FOLLOW_03": {
     "topic": "PSY_v02_Ambient_follow_travel",
     "infoId": "0x0855",
-    "fuz": "PSY_v02_Ambient_follow_travel__00000855_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000855_1.fuz"
   },
   "FOLLOW_04": {
     "topic": "PSY_v02_Ambient_follow_travel",
     "infoId": "0x0856",
-    "fuz": "PSY_v02_Ambient_follow_travel__00000856_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000856_1.fuz"
   },
   "FOLLOW_05": {
     "topic": "PSY_v02_Ambient_follow_travel",
     "infoId": "0x0857",
-    "fuz": "PSY_v02_Ambient_follow_travel__00000857_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000857_1.fuz"
   },
   "SNEAK_01": {
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x0858",
-    "fuz": "PSY_v02_Ambient_sneak__00000858_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000858_1.fuz"
   },
   "SNEAK_02": {
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x0859",
-    "fuz": "PSY_v02_Ambient_sneak__00000859_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_00000859_1.fuz"
   },
   "SNEAK_03": {
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x085A",
-    "fuz": "PSY_v02_Ambient_sneak__0000085A_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000085A_1.fuz"
   },
   "SNEAK_04": {
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x085B",
-    "fuz": "PSY_v02_Ambient_sneak__0000085B_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000085B_1.fuz"
   },
   "SNEAK_05": {
     "topic": "PSY_v02_Ambient_sneak",
     "infoId": "0x085C",
-    "fuz": "PSY_v02_Ambient_sneak__0000085C_1.fuz"
+    "fuz": "PSY_v02_Di_PSY_v02_Ambient_0000085C_1.fuz"
   }
 }

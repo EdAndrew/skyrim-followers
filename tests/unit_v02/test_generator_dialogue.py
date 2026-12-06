@@ -31,6 +31,7 @@ class GeneratorDialogueTests(unittest.TestCase):
         self.assertEqual(len(records_by_sig(self.records, "QUST")), 1)
         self.assertEqual(len(records_by_sig(self.records, "DIAL")), 13)
         self.assertEqual(len(records_by_sig(self.records, "INFO")), 52)
+        self.assertEqual(len(records_by_sig(self.records, "DLBR")), 1)
         self.assertEqual(len(records_by_sig(self.records, "VTYP")), 0)
 
     def test_seq_generated(self):
@@ -47,7 +48,7 @@ class GeneratorDialogueTests(unittest.TestCase):
             self.assertIn(local, self.infos, line_id)
             parent_edid = self.edids.get(self.infos[local]["parent"])
             self.assertEqual(parent_edid, meta["topic"], line_id)
-            self.assertRegex(meta["fuz"], r"^PSY_v02_[A-Za-z0-9_]+__[0-9A-F]{8}_1\.fuz$")
+            self.assertRegex(meta["fuz"], r"^PSY_v02_Di_[A-Za-z0-9_]+_[0-9A-F]{8}_1\.fuz$")
 
     def test_intro_chain_and_voice_names(self):
         for i in range(1, 4):
@@ -55,7 +56,24 @@ class GeneratorDialogueTests(unittest.TestCase):
             nxt = self.infos[0x820 + i]
             self.assertEqual(u32(current["subs"]["TCLT"][0]), nxt["formid"])
             self.assertIn("invisibleContinue", self._flags(current))
-        self.assertNotIn("TCLT", self.infos[0x823]["subs"])
+        # Final intro line links to the two choice topics, and the choices
+        # are separate topics with FULL prompts (CK tutorial flow).
+        links = [u32(v) for v in self.infos[0x823]["subs"]["TCLT"]]
+        self.assertEqual(links, [0x07000811, 0x07000812])
+        self.assertNotIn("invisibleContinue", self._flags(self.infos[0x823]))
+
+    def test_choice_topics_have_prompts(self):
+        choice_topics = [r for r in records_by_sig(self.records, "DIAL")
+                         if zstr(r["subs"]["EDID"][0]) in ("PSY_v02_IntroYes", "PSY_v02_IntroNo")]
+        self.assertEqual(len(choice_topics), 2)
+        for topic in choice_topics:
+            self.assertIn("FULL", topic["subs"])
+
+    def test_all_info_scoped_to_posy(self):
+        for local, info in self.infos.items():
+            conds = [ctda(v) for v in info["subs"].get("CTDA", [])]
+            self.assertTrue(any(c["func"] == 72 and c["param1"] == 0x07000803
+                                for c in conds), hex(local))
 
     def test_ambient_info_conditions(self):
         lines = load_json("dialogue/v0.2/lines.json")["lines"]

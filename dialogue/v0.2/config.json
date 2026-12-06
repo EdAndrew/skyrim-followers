@@ -52,7 +52,11 @@
   "topics": {
     "PSY_v02_IntroHello": {
       "id": "0x810",
-      "kind": "hello"
+      "kind": "custom",
+      "prompt": {
+        "en": "Ask Posy about herself",
+        "zh": "问问珀西的来历"
+      }
     },
     "PSY_v02_IntroYes": {
       "id": "0x811",
@@ -64,7 +68,11 @@
     },
     "PSY_v02_IntroReask": {
       "id": "0x813",
-      "kind": "hello"
+      "kind": "custom",
+      "prompt": {
+        "en": "Ask Posy again",
+        "zh": "再问问珀西"
+      }
     }
   },
   "sceneTopics": {
